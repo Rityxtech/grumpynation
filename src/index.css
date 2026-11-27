@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    --color-obsidian: #0B0B0B;
+    --color-alabaster: #F8F8F6;
+    --color-champagne: #C8A45D;
+    --color-shipbubble: #0F52FF;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F8F6;
+    color: #0B0B0B;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  /* Prevent iOS bounce chaining on dialog overlays per modern-web-guidance */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Custom Typography Helpers */
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono);
+}
+
+/* Editorial Fluid Text */
+.text-fluid-hero {
+  font-size: clamp(2rem, 1.25rem + 2.8vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.text-fluid-title {
+  font-size: clamp(1.75rem, 1rem + 2.5vw, 3.25rem);
+  line-height: 1.15;
+}
+
+/* Minimal Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D8D4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A6A6A0;
+}
+
+/* Hide scrollbar for clean horizontal snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism Surface */
+.glass-nav {
+  background: rgba(248, 248, 246, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle Shimmer for High-End Badges */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+/* Luxury Runway Marquee & Entrance Motions */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fade-up-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.04) translate3d(-1.5%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(1.2%, 0.6%, 0);
+  }
+  100% {
+    transform: scale(1.18) translate3d(2%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 9s ease-in-out alternate infinite;
+  will-change: transform;
+}
+
+@keyframes cinematic-pan-alt {
+  0% {
+    transform: scale(1.16) translate3d(1.8%, 0.8%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-2%, 0.8%, 0);
+  }
+}
+
+.animate-ken-burns-alt {
+  animation: cinematic-pan-alt 9s ease-in-out alternate infinite;
+  will-change: transform;
+}
+
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.14;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: light-sweep 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes slide-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-slide-progress {
+  animation: slide-progress 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-fade-up,
+  .animate-ken-burns,
+  .animate-ken-burns-alt,
+  .animate-light-sweep,
+  .animate-slide-progress,
+  .animate-shimmer::after {
+    animation: none !important;
+  }
+}
