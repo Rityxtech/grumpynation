@@ -22,10 +22,10 @@ export const ProductCard = ({ product }) => {
       onClick={() => openPdp(product)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col bg-white rounded-2xl md:rounded-[24px] p-2.5 sm:p-3.5 border border-[#EBEBE8] transition-all duration-300 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 cursor-pointer"
+      className="group relative flex flex-col bg-white rounded-xl sm:rounded-2xl md:rounded-[24px] p-1.5 sm:p-3 border border-[#EBEBE8] transition-all duration-300 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 cursor-pointer"
     >
       {/* Media Container with 4:5 Aspect Ratio */}
-      <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden rounded-xl md:rounded-[18px] bg-[#F2F2EF]">
+      <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden rounded-lg sm:rounded-xl md:rounded-[18px] bg-[#F2F2EF]">
         {/* Primary Image */}
         <img
           src={product.images[0]}
@@ -49,9 +49,9 @@ export const ProductCard = ({ product }) => {
         )}
 
         {/* Top Badges */}
-        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10">
+        <div className="absolute top-2 left-2 right-2 sm:top-2.5 sm:left-2.5 sm:right-2.5 flex items-center justify-between pointer-events-none z-10">
           {product.badge ? (
-            <span className="px-2.5 py-1 text-[10px] md:text-[11px] font-mono uppercase tracking-wider bg-black/80 backdrop-blur-md text-white rounded-full">
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[8px] sm:text-[10px] md:text-[11px] font-mono uppercase tracking-wider bg-black/80 backdrop-blur-md text-white rounded-full whitespace-nowrap">
               {product.badge}
             </span>
           ) : <span />}
@@ -63,14 +63,14 @@ export const ProductCard = ({ product }) => {
               e.stopPropagation();
               toggleWishlist(product.id);
             }}
-            className={`pointer-events-auto h-8 w-8 md:h-9 md:w-9 flex items-center justify-center rounded-full backdrop-blur-md transition-all duration-200 ${
+            className={`pointer-events-auto h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 flex items-center justify-center rounded-full backdrop-blur-md transition-all duration-200 ${
               isWishlisted
                 ? 'bg-black text-white'
                 : 'bg-white/90 text-[#0B0B0B] hover:scale-110 shadow-sm'
             }`}
             aria-label="Save to wishlist"
           >
-            <Heart size={15} fill={isWishlisted ? "currentColor" : "none"} strokeWidth={1.8} />
+            <Heart size={13} className="sm:w-[15px] sm:h-[15px]" fill={isWishlisted ? "currentColor" : "none"} strokeWidth={1.8} />
           </button>
         </div>
 
@@ -107,10 +107,10 @@ export const ProductCard = ({ product }) => {
       </div>
 
       {/* Product Content Details */}
-      <div className="flex flex-col flex-1 pt-3 pb-1 px-1">
+      <div className="flex flex-col flex-1 pt-2 pb-0.5 px-0.5 sm:pt-3 sm:pb-1 sm:px-1">
         {/* Category & Color Swatches Row */}
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500">
+        <div className="flex items-center justify-between gap-1 mb-0.5 sm:mb-1">
+          <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-wider text-neutral-500 truncate">
             {product.category}
           </span>
           
@@ -137,19 +137,19 @@ export const ProductCard = ({ product }) => {
         </h3>
 
         {/* Price & Rating */}
-        <div className="flex items-baseline justify-between mt-2 pt-1 border-t border-[#F0F0ED]">
-          <div className="flex items-baseline gap-2">
-            <span className="text-sm sm:text-base font-semibold text-[#0B0B0B]">
+        <div className="flex items-baseline justify-between gap-1.5 mt-1.5 pt-1 border-t border-[#F0F0ED]">
+          <div className="flex items-baseline gap-1.5 min-w-0">
+            <span className="text-xs sm:text-base font-semibold text-[#0B0B0B]">
               ${product.price}.00
             </span>
             {product.originalPrice && (
-              <span className="text-xs text-neutral-600 line-through">
+              <span className="text-[10px] sm:text-xs text-neutral-500 line-through">
                 ${product.originalPrice}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1 text-[11px] text-neutral-600 font-mono">
+          <div className="flex items-center gap-0.5 text-[10px] sm:text-[11px] text-neutral-600 font-mono shrink-0">
             <span className="text-amber-500">★</span>
             <span>{product.rating}</span>
           </div>

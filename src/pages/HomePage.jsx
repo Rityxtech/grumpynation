@@ -6,6 +6,7 @@ import {
 import { useShop } from '../context/ShopContext';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { ProductCard } from '../components/ui/ProductCard';
+import { AutoScrollMarquee } from '../components/ui/AutoScrollMarquee';
 
 export const HomePage = () => {
   const { navigateTo, openPdp, addToCart, setSelectedCategory } = useShop();
@@ -216,8 +217,8 @@ export const HomePage = () => {
 
       <section className="bg-white border-b border-[#EAE9E4] py-1.5 sm:py-2 w-full">
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-4">
-            <div className="group flex items-center gap-2 sm:gap-2.5 py-1 px-1 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-1.5 sm:gap-4">
+            <div className="group flex items-center gap-2 sm:gap-2.5 py-1 px-0 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0">
               <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-blue-50 text-[#0F52FF] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <Truck size={14} className="sm:w-4 sm:h-4" />
               </div>
@@ -227,19 +228,19 @@ export const HomePage = () => {
               </div>
             </div>
 
-            <div className="group flex items-center gap-2 sm:gap-2.5 py-1 px-1 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0">
+            <div className="group flex flex-row-reverse md:flex-row items-center gap-2 sm:gap-2.5 py-1 px-0 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0 text-right md:text-left">
               <div className="relative h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <ShieldCheck size={14} className="sm:w-4 sm:h-4" />
                 <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500 animate-ping opacity-75" />
                 <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1 md:flex-initial">
                 <p className="text-[11px] sm:text-sm font-semibold text-neutral-900 leading-tight truncate">Live GPS Tracking</p>
                 <p className="text-[10px] sm:text-xs text-neutral-600 leading-tight truncate">Courier SMS alerts</p>
               </div>
             </div>
 
-            <div className="group flex items-center gap-2 sm:gap-2.5 py-1 px-1 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0">
+            <div className="group flex items-center gap-2 sm:gap-2.5 py-1 px-0 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0">
               <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-amber-50 text-[#C8A45D] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                 <Award size={14} className="sm:w-4 sm:h-4" />
               </div>
@@ -249,11 +250,11 @@ export const HomePage = () => {
               </div>
             </div>
 
-            <div className="group flex items-center gap-2 sm:gap-2.5 py-1 px-1 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0">
+            <div className="group flex flex-row-reverse md:flex-row items-center gap-2 sm:gap-2.5 py-1 px-0 sm:px-2 rounded-xl hover:bg-[#FAF9F6] hover:-translate-y-0.5 transition-all duration-300 min-w-0 text-right md:text-left">
               <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-neutral-100 text-neutral-900 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-300">
                 <Compass size={14} className="sm:w-4 sm:h-4" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1 md:flex-initial">
                 <p className="text-[11px] sm:text-sm font-semibold text-neutral-900 leading-tight truncate">30-Day Returns</p>
                 <p className="text-[10px] sm:text-xs text-neutral-600 leading-tight truncate">Free doorstep pickup</p>
               </div>
@@ -284,11 +285,14 @@ export const HomePage = () => {
           </button>
         </div>
 
-        {/* Compact Grid with tighter aspect ratios */}
+        {/* Compact Grid with mobile-first badges & clean bottom typography */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 2xl:gap-5">
           {/* Tile 1: Ready-To-Wear */}
           <div
-            onClick={() => navigateTo('shop')}
+            onClick={() => {
+              setSelectedCategory('Apparel');
+              navigateTo('shop');
+            }}
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
@@ -296,18 +300,23 @@ export const HomePage = () => {
               alt="Ready-To-Wear"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4 flex flex-col justify-end text-white">
-              <span className="text-[9px] font-mono tracking-widest uppercase bg-white/20 px-2 py-0.5 rounded self-start mb-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
+              <span className="text-[8px] sm:text-[9px] font-mono tracking-wider sm:tracking-widest uppercase bg-black/55 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full self-start">
                 4 Silhouettes
               </span>
-              <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal">Ready-To-Wear</h3>
-              <p className="text-[11px] text-neutral-300 line-clamp-1">Cashmere & wool overcoats.</p>
+              <div>
+                <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal leading-tight">Ready-To-Wear</h3>
+                <p className="text-[10px] sm:text-[11px] text-neutral-200 mt-0.5 leading-tight">Cashmere &amp; wool coats</p>
+              </div>
             </div>
           </div>
 
           {/* Tile 2: Footwear */}
           <div
-            onClick={() => navigateTo('shop')}
+            onClick={() => {
+              setSelectedCategory('Footwear');
+              navigateTo('shop');
+            }}
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
@@ -315,18 +324,23 @@ export const HomePage = () => {
               alt="Footwear"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4 flex flex-col justify-end text-white">
-              <span className="text-[9px] font-mono tracking-widest uppercase bg-white/20 px-2 py-0.5 rounded self-start mb-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
+              <span className="text-[8px] sm:text-[9px] font-mono tracking-wider sm:tracking-widest uppercase bg-black/55 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full self-start">
                 Vibram Soles
               </span>
-              <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal">Shoes & Derbies</h3>
-              <p className="text-[11px] text-neutral-300 line-clamp-1">French box calfskin leather.</p>
+              <div>
+                <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal leading-tight">Shoes &amp; Derbies</h3>
+                <p className="text-[10px] sm:text-[11px] text-neutral-200 mt-0.5 leading-tight">Italian box calfskin</p>
+              </div>
             </div>
           </div>
 
           {/* Tile 3: Leather Goods */}
           <div
-            onClick={() => navigateTo('shop')}
+            onClick={() => {
+              setSelectedCategory('Leather Goods');
+              navigateTo('shop');
+            }}
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
@@ -334,18 +348,23 @@ export const HomePage = () => {
               alt="Leather Goods"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4 flex flex-col justify-end text-white">
-              <span className="text-[9px] font-mono tracking-widest uppercase bg-white/20 px-2 py-0.5 rounded self-start mb-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
+              <span className="text-[8px] sm:text-[9px] font-mono tracking-wider sm:tracking-widest uppercase bg-black/55 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full self-start">
                 Origami Nappa
               </span>
-              <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal">Leather Bags</h3>
-              <p className="text-[11px] text-neutral-300 line-clamp-1">Hand-finished crossbodies.</p>
+              <div>
+                <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal leading-tight">Leather Bags</h3>
+                <p className="text-[10px] sm:text-[11px] text-neutral-200 mt-0.5 leading-tight">Hand-folded bags</p>
+              </div>
             </div>
           </div>
 
           {/* Tile 4: Accessories */}
           <div
-            onClick={() => navigateTo('shop')}
+            onClick={() => {
+              setSelectedCategory('Accessories');
+              navigateTo('shop');
+            }}
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
@@ -353,12 +372,14 @@ export const HomePage = () => {
               alt="Haute Accessories"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4 flex flex-col justify-end text-white">
-              <span className="text-[9px] font-mono tracking-widest uppercase bg-white/20 px-2 py-0.5 rounded self-start mb-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
+              <span className="text-[8px] sm:text-[9px] font-mono tracking-wider sm:tracking-widest uppercase bg-black/55 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full self-start">
                 Japanese Acetate
               </span>
-              <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal">Haute Accessories</h3>
-              <p className="text-[11px] text-neutral-300 line-clamp-1">Carl Zeiss lenses & brass cuffs.</p>
+              <div>
+                <h3 className="font-display text-base sm:text-lg 2xl:text-xl font-normal leading-tight">Haute Accessories</h3>
+                <p className="text-[10px] sm:text-[11px] text-neutral-200 mt-0.5 leading-tight">Optics &amp; brass cuffs</p>
+              </div>
             </div>
           </div>
         </div>
@@ -395,30 +416,30 @@ export const HomePage = () => {
 
       {/* 5. 24-HOUR LIMITED ATELIER DROP / SPOTLIGHT (Inspired by DealKart & TopDeal from User's References) */}
       <section className="py-4 sm:py-5 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-        <div className="bg-[#121212] text-white rounded-2xl p-4 sm:p-5 2xl:p-6 border border-neutral-800 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6">
+        <div className="bg-[#121212] text-white rounded-2xl p-3.5 sm:p-5 2xl:p-6 border border-neutral-800 shadow-xl overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-3.5 sm:gap-6">
           
           {/* Left: Product Media Preview */}
-          <div className="w-full lg:w-2/5 flex gap-3 sm:gap-4 items-center">
+          <div className="w-full lg:w-2/5 flex gap-3 sm:gap-4 items-center min-w-0">
             <img
               src={PRODUCTS[8].images[0]}
               alt={PRODUCTS[8].name}
-              className="w-32 h-40 sm:w-44 sm:h-52 object-cover rounded-2xl bg-neutral-800 shrink-0 border border-neutral-700"
+              className="w-24 h-32 sm:w-44 sm:h-52 object-cover rounded-xl sm:rounded-2xl bg-neutral-800 shrink-0 border border-neutral-700"
             />
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-500/20 text-amber-400 rounded-full text-[10px] font-mono font-bold mb-2">
-                <Flame size={12} />
-                <span>LIMITED RUNWAY DROP</span>
+            <div className="min-w-0 flex-1">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 bg-amber-500/20 text-amber-400 rounded-full text-[9px] sm:text-[10px] font-mono font-bold mb-1.5 sm:mb-2 max-w-full">
+                <Flame size={11} className="shrink-0" />
+                <span className="truncate">LIMITED RUNWAY DROP</span>
               </div>
-              <h3 className="font-display text-lg sm:text-2xl font-normal leading-tight">
+              <h3 className="font-display text-base sm:text-2xl font-normal leading-snug sm:leading-tight">
                 {PRODUCTS[8].name}
               </h3>
-              <p className="text-xs text-neutral-400 mt-1 line-clamp-2">
+              <p className="text-[11px] sm:text-xs text-neutral-400 mt-1 line-clamp-2">
                 {PRODUCTS[8].description}
               </p>
-              <div className="flex items-baseline gap-2 mt-2">
-                <span className="text-xl font-bold text-white">${PRODUCTS[8].price}.00</span>
-                <span className="text-xs text-neutral-500 line-through">${PRODUCTS[8].originalPrice}.00</span>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-2">
+                <span className="text-lg sm:text-xl font-bold text-white">${PRODUCTS[8].price}.00</span>
+                <span className="text-[11px] sm:text-xs text-neutral-500 line-through">${PRODUCTS[8].originalPrice}.00</span>
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-800 whitespace-nowrap">
                   Save $70.00
                 </span>
               </div>
@@ -426,20 +447,20 @@ export const HomePage = () => {
           </div>
 
           {/* Center: Live Cutoff Countdown & Stock Bar */}
-          <div className="w-full lg:w-2/5 border-y lg:border-y-0 lg:border-x border-neutral-800 py-4 lg:py-0 lg:px-8 text-center lg:text-left">
-            <span className="text-xs font-mono uppercase text-neutral-400 block mb-2">
+          <div className="w-full lg:w-2/5 border-y lg:border-y-0 lg:border-x border-neutral-800 py-3 lg:py-0 lg:px-8 text-center lg:text-left">
+            <span className="text-[11px] sm:text-xs font-mono uppercase text-neutral-400 block mb-2">
               Atelier Allocation Cutoff
             </span>
-            <div className="flex items-center justify-center lg:justify-start gap-2 mb-3">
-              <div className="bg-neutral-900 border border-neutral-700 px-3 py-1.5 rounded-lg text-sm font-mono font-bold text-white">
+            <div className="flex items-center justify-center lg:justify-start gap-2 mb-2.5 sm:mb-3">
+              <div className="bg-neutral-900 border border-neutral-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold text-white">
                 {String(flashTime.hours).padStart(2, '0')}h
               </div>
               <span>:</span>
-              <div className="bg-neutral-900 border border-neutral-700 px-3 py-1.5 rounded-lg text-sm font-mono font-bold text-white">
+              <div className="bg-neutral-900 border border-neutral-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold text-white">
                 {String(flashTime.minutes).padStart(2, '0')}m
               </div>
               <span>:</span>
-              <div className="bg-neutral-900 border border-neutral-700 px-3 py-1.5 rounded-lg text-sm font-mono font-bold text-white">
+              <div className="bg-neutral-900 border border-neutral-700 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold text-white">
                 {String(flashTime.seconds).padStart(2, '0')}s
               </div>
             </div>
@@ -461,7 +482,7 @@ export const HomePage = () => {
               onClick={() => {
                 addToCart(PRODUCTS[8], PRODUCTS[8].colors[0], PRODUCTS[8].sizes[0], 1);
               }}
-              className="w-full h-12 bg-white text-black hover:bg-neutral-200 text-xs font-semibold uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
+              className="w-full h-11 sm:h-12 bg-white text-black hover:bg-neutral-200 text-xs font-semibold uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
             >
               <span>Claim Piece</span>
               <ArrowRight size={13} />
@@ -561,7 +582,7 @@ export const HomePage = () => {
           </div>
 
           {/* Hotspot 2: Leather Bag */}
-          <div className="absolute top-[58%] left-[55%] -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute top-[55%] sm:top-[58%] left-[55%] -translate-x-1/2 -translate-y-1/2">
             <button
               onClick={() => setActiveHotspot(PRODUCTS[2])}
               className="relative flex items-center justify-center h-9 w-9 rounded-full group cursor-pointer"
@@ -576,31 +597,32 @@ export const HomePage = () => {
 
           {/* Active Hotspot Pop-over Card */}
           {activeHotspot && (
-            <div className="absolute bottom-5 left-5 right-5 sm:right-auto sm:w-88 bg-white/95 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl shadow-2xl border border-white/60 animate-in fade-in duration-200">
-              <div className="flex gap-3">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-88 bg-white/95 backdrop-blur-xl p-2.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-2xl border border-white/60 animate-in fade-in duration-200">
+              <div className="flex items-center sm:items-stretch gap-2.5 sm:gap-3">
                 <img
                   src={activeHotspot.images[0]}
                   alt={activeHotspot.name}
-                  className="w-16 h-20 object-cover rounded-xl bg-neutral-100 shrink-0"
+                  className="w-11 h-14 sm:w-16 sm:h-20 object-cover rounded-lg sm:rounded-xl bg-neutral-100 shrink-0"
                 />
-                <div className="flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider text-neutral-500">
+                <div className="min-w-0 flex-1 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-2 sm:gap-0">
+                  <div className="min-w-0 flex-1">
+                    <span className="hidden sm:block text-[9px] font-mono uppercase tracking-wider text-neutral-500">
                       {activeHotspot.badge || 'Runway Piece'}
                     </span>
-                    <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 leading-snug mt-0.5">
+                    <h4 className="text-xs sm:text-sm font-semibold text-neutral-900 leading-tight truncate sm:whitespace-normal sm:mt-0.5">
                       {activeHotspot.name}
                     </h4>
-                    <p className="text-xs sm:text-sm font-bold text-neutral-900 mt-0.5">
+                    <p className="text-[11px] sm:text-sm font-bold text-neutral-900 mt-0.5">
                       ${activeHotspot.price}.00
                     </p>
                   </div>
 
                   <button
                     onClick={() => openPdp(activeHotspot)}
-                    className="h-7 px-3 bg-black text-white text-[10px] font-medium rounded-lg hover:bg-neutral-800 transition-colors flex items-center justify-center gap-1 self-start mt-1.5"
+                    className="h-8 sm:h-7 px-2.5 sm:px-3 bg-black text-white text-[10px] font-medium rounded-lg hover:bg-neutral-800 transition-colors flex items-center justify-center gap-1 shrink-0 sm:self-start sm:mt-1.5 whitespace-nowrap"
                   >
-                    <span>Inspect Silhouette</span>
+                    <span className="sm:hidden">Inspect</span>
+                    <span className="hidden sm:inline">Inspect Silhouette</span>
                     <ArrowRight size={11} />
                   </button>
                 </div>
@@ -705,41 +727,46 @@ export const HomePage = () => {
             </div>
           </div>
 
-          {/* 3-Column Verified Patron Acclaim Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-[#E8E8E4] flex flex-col justify-between">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-amber-500 text-xs">★★★★★</span>
-                <span className="text-[10px] font-mono uppercase text-neutral-400">New York</span>
+          {/* Interactive Horizontal Auto-Scroll Verified Patron Acclaim Marquee */}
+          <AutoScrollMarquee
+            fadeColor="#FAF9F6"
+            items={[
+              {
+                city: 'New York',
+                quote: 'The wool atelier coat drapes like bespoke Savile Row tailoring. Arrived next morning in archival boxing.',
+                author: 'Julian V., Private Client',
+              },
+              {
+                city: 'London',
+                quote: 'Milano lug-sole derbies are surprisingly featherlight and look razor sharp with wide-leg trousers.',
+                author: 'Marcus T., Collector',
+              },
+              {
+                city: 'Paris',
+                quote: 'Supple Italian nappa leather and effortless live courier tracking from dispatch to doorstep.',
+                author: 'Claire M., Runway Patron',
+              },
+            ]}
+            renderItem={(item, _idx, isClone) => (
+              <div
+                aria-hidden={isClone}
+                className="w-[275px] sm:w-[350px] shrink-0 bg-white p-3.5 sm:p-4 rounded-2xl border border-[#E8E8E4] flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-amber-500 text-[11px] sm:text-xs tracking-wider">★★★★★</span>
+                  <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                    {item.city}
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-neutral-700 italic leading-relaxed">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-900 mt-2">
+                  — {item.author}
+                </span>
               </div>
-              <p className="text-xs text-neutral-700 italic leading-relaxed">
-                &ldquo;The wool atelier coat drapes like bespoke Savile Row tailoring. Arrived next morning in archival boxing.&rdquo;
-              </p>
-              <span className="text-[11px] font-semibold text-neutral-900 mt-2">— Julian V., Private Client</span>
-            </div>
-
-            <div className="bg-white p-4 rounded-2xl border border-[#E8E8E4] flex flex-col justify-between">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-amber-500 text-xs">★★★★★</span>
-                <span className="text-[10px] font-mono uppercase text-neutral-400">London</span>
-              </div>
-              <p className="text-xs text-neutral-700 italic leading-relaxed">
-                &ldquo;Milano lug-sole derbies are surprisingly featherlight and look razor sharp with wide-leg trousers.&rdquo;
-              </p>
-              <span className="text-[11px] font-semibold text-neutral-900 mt-2">— Marcus T., Collector</span>
-            </div>
-
-            <div className="bg-white p-4 rounded-2xl border border-[#E8E8E4] flex flex-col justify-between">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-amber-500 text-xs">★★★★★</span>
-                <span className="text-[10px] font-mono uppercase text-neutral-400">Paris</span>
-              </div>
-              <p className="text-xs text-neutral-700 italic leading-relaxed">
-                &ldquo;Supple Italian nappa leather and effortless live courier tracking from dispatch to doorstep.&rdquo;
-              </p>
-              <span className="text-[11px] font-semibold text-neutral-900 mt-2">— Claire M., Runway Patron</span>
-            </div>
-          </div>
+            )}
+          />
         </div>
       </section>
 
@@ -747,43 +774,43 @@ export const HomePage = () => {
       <section className="py-4 sm:py-5 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <div className="text-center max-w-xl mx-auto mb-3.5">
           <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-500 block">
-            Materiality & Origin
+            Why Grumpy Nation
           </span>
           <h2 className="font-display text-xl sm:text-2xl font-normal text-[#0B0B0B]">
-            Pillars of Grompy Craft
+            Crafted For Everyday Luxury
           </h2>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E8E4]">
-            <span className="text-xs font-mono font-bold text-[#C8A45D] block mb-1">01 / FIBER</span>
-            <h4 className="text-sm font-semibold text-neutral-900">Mongolian Cashmere</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-              Grade-A two-ply fibers gathered during spring moult, spun in Biella, Italy.
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E8E8E4]">
+            <span className="text-[10px] sm:text-xs font-mono font-bold text-[#C8A45D] block mb-1">01 / FABRICS</span>
+            <h4 className="text-xs sm:text-sm font-semibold text-neutral-900">Soft, Breathable Fabrics</h4>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-1 leading-relaxed">
+              Ultra-soft cashmere, pure cotton, and fine wool that feel great on your skin all day.
             </p>
           </div>
 
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E8E4]">
-            <span className="text-xs font-mono font-bold text-[#C8A45D] block mb-1">02 / LEATHER</span>
-            <h4 className="text-sm font-semibold text-neutral-900">French Box Calfskin</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-              Chrome-tanned in Alsace with natural aniline glaze and deep cordovan depth.
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E8E8E4]">
+            <span className="text-[10px] sm:text-xs font-mono font-bold text-[#C8A45D] block mb-1">02 / LEATHER</span>
+            <h4 className="text-xs sm:text-sm font-semibold text-neutral-900">Genuine Full-Grain Leather</h4>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-1 leading-relaxed">
+              Supple, durable leather bags and shoes crafted to age beautifully with every wear.
             </p>
           </div>
 
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E8E4]">
-            <span className="text-xs font-mono font-bold text-[#C8A45D] block mb-1">03 / SOLES</span>
-            <h4 className="text-sm font-semibold text-neutral-900">Extruded Vibram EVA</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-              Brutalist lug-sole engineering delivering featherweight shock absorption.
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E8E8E4]">
+            <span className="text-[10px] sm:text-xs font-mono font-bold text-[#C8A45D] block mb-1">03 / COMFORT</span>
+            <h4 className="text-xs sm:text-sm font-semibold text-neutral-900">All-Day Cushioned Soles</h4>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-1 leading-relaxed">
+              Lightweight, supportive footwear built for long city walks without sacrificing style.
             </p>
           </div>
 
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8E8E4]">
-            <span className="text-xs font-mono font-bold text-[#C8A45D] block mb-1">04 / OPTICS</span>
-            <h4 className="text-sm font-semibold text-neutral-900">Japanese Cellulose</h4>
-            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
-              10mm cured organic cotton acetate hand-beveled with German Carl Zeiss glass.
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E8E8E4]">
+            <span className="text-[10px] sm:text-xs font-mono font-bold text-[#C8A45D] block mb-1">04 / FIT &amp; FINISH</span>
+            <h4 className="text-xs sm:text-sm font-semibold text-neutral-900">Tailored To Last</h4>
+            <p className="text-[11px] sm:text-xs text-neutral-500 mt-1 leading-relaxed">
+              Clean stitching, structured cuts, and timeless silhouettes made to stay in your wardrobe.
             </p>
           </div>
         </div>
@@ -792,17 +819,27 @@ export const HomePage = () => {
       {/* 10. RECOMMENDED FOR YOU (Interactive Shopping Section) */}
       <section className="py-5 sm:py-6 bg-white border-t border-[#EAE9E4] w-full">
         <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-3">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A45D] font-bold block">
-                Curated For You
-              </span>
-              <h2 className="font-display text-xl sm:text-2xl font-normal text-[#0B0B0B]">
-                Recommended Pieces
-              </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-3.5 sm:mb-4 gap-2.5 sm:gap-3">
+            <div className="flex items-end justify-between gap-2">
+              <div className="min-w-0">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C8A45D] font-bold block">
+                  Curated For You
+                </span>
+                <h2 className="font-display text-lg sm:text-2xl font-normal text-[#0B0B0B] truncate">
+                  Recommended Pieces
+                </h2>
+              </div>
+
+              <button
+                onClick={() => navigateTo('shop')}
+                className="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-neutral-800 hover:text-black flex items-center gap-1 shrink-0 whitespace-nowrap"
+              >
+                <span>Shop All</span>
+                <ArrowRight size={12} />
+              </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
               {[
                 { id: 'curated', label: 'Stylist Picks' },
                 { id: 'apparel', label: 'Ready-To-Wear' },
@@ -811,7 +848,7 @@ export const HomePage = () => {
                 <button
                   key={tab.id}
                   onClick={() => setRecommendedTab(tab.id)}
-                  className={`h-8 px-3.5 rounded-full text-xs font-medium transition-all ${
+                  className={`h-7 sm:h-8 px-3 sm:px-3.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 transition-all ${
                     recommendedTab === tab.id
                       ? 'bg-black text-white shadow-sm'
                       : 'bg-[#FAF9F6] text-neutral-700 border border-[#E5E4DE] hover:border-black'
@@ -823,7 +860,7 @@ export const HomePage = () => {
 
               <button
                 onClick={() => navigateTo('shop')}
-                className="ml-1 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:text-black flex items-center gap-1 group"
+                className="hidden sm:flex ml-1 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:text-black items-center gap-1 group whitespace-nowrap shrink-0"
               >
                 <span>Shop All</span>
                 <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />

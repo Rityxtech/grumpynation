@@ -18,7 +18,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#0B0B0B] text-white pt-6 sm:pt-8 pb-5 border-t border-neutral-900 w-full">
+    <footer className="bg-[#0B0B0B] text-white pt-6 sm:pt-8 pb-20 lg:pb-5 border-t border-neutral-900 w-full">
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         
         {/* Top 4-Column Luxury Reassurance Strip (Compact) */}
@@ -81,10 +81,10 @@ export const Footer = () => {
         </div>
 
         {/* Middle Main Footer Links & Newsletter (Compact) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 xl:gap-10 py-6 border-b border-neutral-800">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-4 gap-y-6 md:gap-6 xl:gap-10 py-6 border-b border-neutral-800">
           
           {/* Brand Column */}
-          <div className="md:col-span-4">
+          <div className="col-span-2 md:col-span-4">
             <span className="font-display text-2xl sm:text-3xl tracking-[0.2em] font-normal text-white">
               GROMPY
             </span>
@@ -99,7 +99,7 @@ export const Footer = () => {
           </div>
 
           {/* Catalog Links */}
-          <div className="md:col-span-2">
+          <div className="col-span-1 md:col-span-2">
             <h5 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 mb-3">
               Collections
             </h5>
@@ -113,7 +113,7 @@ export const Footer = () => {
           </div>
 
           {/* Delivery & Client Services */}
-          <div className="md:col-span-2">
+          <div className="col-span-1 md:col-span-2 text-right md:text-left">
             <h5 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 mb-3">
               Fulfillment
             </h5>
@@ -127,7 +127,7 @@ export const Footer = () => {
           </div>
 
           {/* VIP Newsletter */}
-          <div className="md:col-span-4">
+          <div className="col-span-2 md:col-span-4">
             <h5 className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 mb-1.5">
               The Atelier Gazette
             </h5>

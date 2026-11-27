@@ -6,6 +6,7 @@ import {
 import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ui/ProductCard';
+import { AutoScrollMarquee } from '../components/ui/AutoScrollMarquee';
 import { ShipbubbleEstimator } from '../components/shipbubble/ShipbubbleEstimator';
 
 export const ProductDetailPage = () => {
@@ -408,37 +409,39 @@ export const ProductDetailPage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div className="bg-white p-4.5 rounded-2xl border border-[#E8E8E4]">
-            <div className="flex text-amber-500 text-xs mb-1.5">★★★★★</div>
-            <p className="text-xs text-neutral-700 leading-relaxed italic">
-              "The cashmere quality is peerless. Delivered to my Tribeca loft in less than 24 hours in stunning packaging."
-            </p>
-            <span className="block mt-2.5 text-[10px] font-mono text-neutral-500 uppercase">
-              Julian V. • Verified Collector
-            </span>
-          </div>
-
-          <div className="bg-white p-4.5 rounded-2xl border border-[#E8E8E4]">
-            <div className="flex text-amber-500 text-xs mb-1.5">★★★★★</div>
-            <p className="text-xs text-neutral-700 leading-relaxed italic">
-              "Immaculate cut and drape. The weight of the fabric immediately signals genuine bespoke craftsmanship."
-            </p>
-            <span className="block mt-2.5 text-[10px] font-mono text-neutral-500 uppercase">
-              Claire M. • Paris Runway Buyer
-            </span>
-          </div>
-
-          <div className="bg-white p-4.5 rounded-2xl border border-[#E8E8E4]">
-            <div className="flex text-amber-500 text-xs mb-1.5">★★★★★</div>
-            <p className="text-xs text-neutral-700 leading-relaxed italic">
-              "The real-time courier tracking kept me updated right up to the doorstep handover. Exceptional service."
-            </p>
-            <span className="block mt-2.5 text-[10px] font-mono text-neutral-500 uppercase">
-              Marcus T. • London
-            </span>
-          </div>
-        </div>
+        <AutoScrollMarquee
+          fadeColor="#F8F8F6"
+          items={[
+            {
+              quote: 'The cashmere quality is peerless. Delivered to my Tribeca loft in less than 24 hours in stunning packaging.',
+              author: 'Julian V. • Verified Collector',
+            },
+            {
+              quote: 'Immaculate cut and drape. The weight of the fabric immediately signals genuine bespoke craftsmanship.',
+              author: 'Claire M. • Paris Runway Buyer',
+            },
+            {
+              quote: 'The real-time courier tracking kept me updated right up to the doorstep handover. Exceptional service.',
+              author: 'Marcus T. • London',
+            },
+          ]}
+          renderItem={(review, _idx, isClone) => (
+            <div
+              aria-hidden={isClone}
+              className="w-[275px] sm:w-[350px] shrink-0 bg-white p-3.5 sm:p-4.5 rounded-2xl border border-[#E8E8E4] flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+            >
+              <div>
+                <div className="flex text-amber-500 text-[11px] sm:text-xs mb-1.5 tracking-wider">★★★★★</div>
+                <p className="text-[11px] sm:text-xs text-neutral-700 leading-relaxed italic">
+                  &ldquo;{review.quote}&rdquo;
+                </p>
+              </div>
+              <span className="block mt-2.5 text-[10px] font-mono text-neutral-500 uppercase">
+                {review.author}
+              </span>
+            </div>
+          )}
+        />
       </section>
 
       {/* YOU MIGHT ALSO LIKE (4 Pieces = complete row, Tightened gap) */}
