@@ -1,12 +1,44 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { PRODUCTS, SHIPBUBBLE_COURIERS } from '../data/products';
+import { PRODUCTS, SHIPBUBBLE_COURIERS, getVariantPrice } from '../data/products';
 
 const ShopContext = createContext();
 
+const VALID_PAGES = new Set([
+  'home', 'shop', 'pdp', 'checkout', 'orders', 'order-details',
+  'order-tracking', 'lookbook', 'about', 'search', 'terms',
+  'privacy', 'login', 'signup', 'forgot-password', 'reset-password',
+]);
+
+const parseRouteFromHash = () => {
+  const raw = (typeof window !== 'undefined' ? window.location.hash : '').replace(/^#\/?/, '');
+  if (!raw) return { page: 'home', param: null };
+  const [segment, param] = raw.split('/');
+  if (segment === 'product') return { page: 'pdp', param: param || null };
+  if (segment === 'track') return { page: 'order-tracking', param: param || null };
+  if (segment === 'order') return { page: 'order-details', param: param || null };
+  if (VALID_PAGES.has(segment)) return { page: segment, param: param || null };
+  return { page: 'home', param: null };
+};
+
+const buildHashForRoute = (page, param = null) => {
+  if (page === 'home') return '#/';
+  if (page === 'pdp') return param ? `#/product/${param}` : '#/pdp';
+  if (page === 'order-tracking') return param ? `#/track/${param}` : '#/track';
+  if (page === 'order-details') return param ? `#/order/${param}` : '#/order-details';
+  return `#/${page}`;
+};
+
 export const ShopProvider = ({ children }) => {
-  // Navigation State
-  const [activePage, setActivePage] = useState('home');
-  const [selectedProduct, setSelectedProduct] = useState(PRODUCTS[0]);
+  const initialRoute = parseRouteFromHash();
+
+  // Navigation State (persisted in URL hash & browser history)
+  const [activePage, setActivePage] = useState(initialRoute.page);
+  const [selectedProduct, setSelectedProduct] = useState(() => {
+    if (initialRoute.page === 'pdp' && initialRoute.param) {
+      return PRODUCTS.find((p) => p.id === initialRoute.param) || PRODUCTS[0];
+    }
+    return PRODUCTS[0];
+  });
 
   // Auth State
   const [user, setUser] = useState(null);
@@ -58,7 +90,7 @@ export const ShopProvider = ({ children }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   // UI Overlays & Drawers (per modern-web-guidance)
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCartOpen, setIsCartOpenState] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -150,24 +182,102 @@ export const ShopProvider = ({ children }) => {
       estimatedArrival: 'Delivered Nov 06, 11:40 AM'
     }
   ]);
-  const [selectedOrder, setSelectedOrder] = useState(orders[0]);
+  const [selectedOrder, setSelectedOrder] = useState(() => {
+    if (initialRoute.page === 'order-details' && initialRoute.param) {
+      return orders.find((o) => o.orderId === initialRoute.param) || orders[0];
+    }
+    return orders[0];
+  });
+  const [trackedOrder, setTrackedOrderState] = useState(() => {
+    if (initialRoute.page === 'order-tracking' && initialRoute.param) {
+      return orders.find((o) => o.orderId === initialRoute.param) || null;
+    }
+    return null;
+  });
+
+  const pushRouteHash = (page, param = null) => {
+    const nextHash = buildHashForRoute(page, param);
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({ page, param }, '', nextHash);
+    }
+  };
+
+  const setTrackedOrder = (order) => {
+    setTrackedOrderState(order);
+    pushRouteHash('order-tracking', order?.orderId || null);
+  };
+
+  const setIsCartOpen = (nextOpen) => {
+    if (nextOpen) {
+      if (!isCartOpen) {
+        window.history.pushState(
+          { ...(window.history.state || {}), cartOpen: true },
+          '',
+          window.location.hash || '#/'
+        );
+      }
+      setIsCartOpenState(true);
+    } else {
+      setIsCartOpenState(false);
+      if (window.history.state?.cartOpen) {
+        window.history.back();
+      }
+    }
+  };
+
+  useEffect(() => {
+    const syncFromHash = (event) => {
+      const route = parseRouteFromHash();
+      const isCartHistoryState = Boolean(event?.state?.cartOpen);
+      setIsCartOpenState(isCartHistoryState);
+
+      setActivePage((prevPage) => {
+        if (prevPage !== route.page) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        return route.page;
+      });
+
+      if (route.page === 'pdp' && route.param) {
+        const matchedProduct = PRODUCTS.find((p) => p.id === route.param);
+        if (matchedProduct) setSelectedProduct(matchedProduct);
+      } else if (route.page === 'order-details' && route.param) {
+        const matchedOrder = orders.find((o) => o.orderId === route.param);
+        if (matchedOrder) setSelectedOrder(matchedOrder);
+      } else if (route.page === 'order-tracking') {
+        const matchedOrder = route.param ? orders.find((o) => o.orderId === route.param) || null : null;
+        setTrackedOrderState(matchedOrder);
+      }
+    };
+
+    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('hashchange', syncFromHash);
+    return () => {
+      window.removeEventListener('popstate', syncFromHash);
+      window.removeEventListener('hashchange', syncFromHash);
+    };
+  }, [orders]);
 
   const openOrderDetails = (order) => {
     setSelectedOrder(order);
-    navigateTo('order-details');
+    navigateTo('order-details', null, order.orderId);
   };
 
   const openOrderTracking = (order) => {
     setSelectedOrder(order);
-    navigateTo('order-tracking');
+    setTrackedOrderState(order);
+    navigateTo('order-tracking', null, order.orderId);
   };
 
-  // Scroll to top on page change
-  const navigateTo = (page, product = null) => {
+  // Scroll to top on page change & record browser history entry
+  const navigateTo = (page, product = null, paramOverride = null) => {
     if (product) setSelectedProduct(product);
+    if (page === 'order-tracking' && !paramOverride) setTrackedOrderState(null);
+    const param = paramOverride || (page === 'pdp' ? (product || selectedProduct)?.id : null);
+    pushRouteHash(page, param);
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIsCartOpen(false);
+    setIsCartOpenState(false);
     setIsMobileMenuOpen(false);
     setIsFilterSheetOpen(false);
     setIsSearchOpen(false);
@@ -175,7 +285,7 @@ export const ShopProvider = ({ children }) => {
 
   const openPdp = (product) => {
     setSelectedProduct(product);
-    navigateTo('pdp', product);
+    navigateTo('pdp', product, product.id);
   };
 
   // Cart Handlers
@@ -233,7 +343,10 @@ export const ShopProvider = ({ children }) => {
   };
 
   // Calculations
-  const cartSubtotal = cart.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+  const cartSubtotal = cart.reduce(
+    (acc, item) => acc + getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity,
+    0
+  );
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   
   // Complimentary delivery threshold: $500
@@ -328,6 +441,8 @@ export const ShopProvider = ({ children }) => {
         setIsSearchOpen,
         orders,
         selectedOrder,
+        trackedOrder,
+        setTrackedOrder,
         lastOrder: selectedOrder,
         openOrderDetails,
         openOrderTracking,

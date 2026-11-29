@@ -406,7 +406,7 @@ export const HomePage = () => {
           </div>
 
           {/* 4-column responsive grid (8 items = 2 complete rows on desktop, 4 complete rows on mobile) */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 md:gap-5">
             {PRODUCTS.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -654,7 +654,7 @@ export const HomePage = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 md:gap-5">
             {PRODUCTS.slice(8, 12).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -868,7 +868,7 @@ export const HomePage = () => {
             </div>
           </div>
 
-          <div key={recommendedTab} className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5 animate-fade-up">
+          <div key={recommendedTab} className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 md:gap-5 animate-fade-up">
             {recommendedSets[recommendedTab].map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

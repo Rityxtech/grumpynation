@@ -39,23 +39,24 @@ export const ShipbubbleEstimator = ({ compact = false, showCourierSelection = tr
   };
 
   return (
-    <div className="bg-[#FAF9F6] border border-[#E8E7E2] rounded-2xl p-4 sm:p-5 transition-all">
+    <div className="bg-[#FAF9F6] border border-[#E8E7E2] rounded-2xl p-3 sm:p-4 transition-all">
       {/* Top Banner: Courier Verification & Live Dispatch Countdown */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#EBEAE5]">
-        <div className="flex items-center gap-2">
-          <div className="h-6 px-2 flex items-center justify-center bg-[#0B0B0B] text-white text-[10px] font-mono tracking-widest uppercase rounded font-bold">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-[#EBEAE5]">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="h-5 sm:h-6 px-1.5 sm:px-2 flex items-center justify-center bg-[#0B0B0B] text-white text-[9px] sm:text-[10px] font-mono tracking-widest uppercase rounded font-bold">
             EXPRESS
           </div>
-          <span className="text-xs font-medium text-neutral-800 flex items-center gap-1">
-            <ShieldCheck size={14} className="text-emerald-600" />
-            Verified Courier Network
+          <span className="text-[11px] sm:text-xs font-medium text-neutral-800 flex items-center gap-1">
+            <ShieldCheck size={13} className="text-emerald-600 shrink-0" />
+            <span>Verified Courier</span>
           </span>
         </div>
 
         {/* Live Countdown */}
-        <div className="flex items-center gap-1.5 text-xs text-neutral-600 font-mono">
-          <Clock size={13} className="text-amber-700" />
-          <span>Dispatch Cutoff:</span>
+        <div className="flex items-center gap-1 text-[11px] sm:text-xs text-neutral-600 font-mono">
+          <Clock size={12} className="text-amber-700 shrink-0" />
+          <span className="hidden sm:inline">Dispatch Cutoff:</span>
+          <span className="sm:hidden">Cutoff:</span>
           <span className="font-semibold text-neutral-900 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
             {String(timeLeft.hours).padStart(2, '0')}:
             {String(timeLeft.minutes).padStart(2, '0')}:
@@ -65,18 +66,18 @@ export const ShipbubbleEstimator = ({ compact = false, showCourierSelection = tr
       </div>
 
       {/* Destination Location Info / Switcher */}
-      <div className="py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-700">
-          <MapPin size={15} className="text-[#0F52FF] shrink-0" />
-          <span>
-            Delivering to <strong className="text-neutral-900">{deliveryLocation.city}, {deliveryLocation.postcode}</strong>
+      <div className="py-2 sm:py-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-neutral-700 min-w-0">
+          <MapPin size={14} className="text-[#0F52FF] shrink-0" />
+          <span className="truncate">
+            To <strong className="text-neutral-900">{deliveryLocation.city}, {deliveryLocation.postcode}</strong>
           </span>
         </div>
 
         <button
           type="button"
           onClick={() => setIsEditingLocation(!isEditingLocation)}
-          className="text-xs font-medium text-neutral-800 underline underline-offset-4 hover:text-black"
+          className="text-[11px] sm:text-xs font-medium text-neutral-800 underline underline-offset-4 hover:text-black shrink-0 whitespace-nowrap"
         >
           {isEditingLocation ? 'Cancel' : 'Change City'}
         </button>
@@ -118,7 +119,7 @@ export const ShipbubbleEstimator = ({ compact = false, showCourierSelection = tr
 
       {/* Courier Options List (Compact Luxury Radio Rows) */}
       {!isCalculatingShipbubble && showCourierSelection && (
-        <div className="space-y-2 mt-1">
+        <div className="space-y-1.5 mt-0.5">
           {SHIPBUBBLE_COURIERS.map((courier) => {
             const isSelected = selectedCourier.id === courier.id;
             const price = isFreeShipping ? 0 : courier.basePrice;
@@ -127,7 +128,7 @@ export const ShipbubbleEstimator = ({ compact = false, showCourierSelection = tr
               <div
                 key={courier.id}
                 onClick={() => setSelectedCourier(courier)}
-                className={`py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                className={`py-2 px-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
                   isSelected
                     ? 'bg-white border-black shadow-sm'
                     : 'bg-white/70 border-[#E5E4DE] hover:bg-white hover:border-neutral-400'

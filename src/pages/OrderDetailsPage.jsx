@@ -15,7 +15,7 @@ import {
 import { useShop } from '../context/ShopContext';
 
 export const OrderDetailsPage = () => {
-  const { lastOrder, navigateTo, openPdp } = useShop();
+  const { lastOrder, navigateTo, openPdp, openOrderTracking } = useShop();
   const [downloaded, setDownloaded] = useState(false);
 
   const order = lastOrder;
@@ -50,7 +50,7 @@ export const OrderDetailsPage = () => {
 
           <button
             type="button"
-            onClick={() => navigateTo('order-tracking')}
+            onClick={() => openOrderTracking(order)}
             className="h-9 px-4 rounded-xl bg-black text-white text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 transition-colors flex items-center gap-1.5"
           >
             <Truck size={13} />
@@ -202,7 +202,7 @@ export const OrderDetailsPage = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => navigateTo('order-tracking')}
+                  onClick={() => openOrderTracking(order)}
                   className="text-xs font-semibold text-[#0F52FF] hover:underline flex items-center gap-1"
                 >
                   <span>Live Map</span>

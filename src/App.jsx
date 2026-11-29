@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { ArrowUp } from 'lucide-react';
 import { ShopProvider, useShop } from './context/ShopContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
@@ -22,6 +23,13 @@ import { LegalPage } from './pages/LegalPage';
 
 const MainContent = () => {
   const { activePage } = useShop();
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 360);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-clip">
@@ -54,6 +62,19 @@ const MainContent = () => {
       </div>
 
       <MobileBottomDock />
+
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll to top"
+          className={`fixed right-3.5 lg:right-6 z-30 h-9 w-9 rounded-full bg-black/85 hover:bg-black text-white shadow-lg backdrop-blur-md border border-white/15 flex items-center justify-center transition-all active:scale-95 ${
+            activePage === 'pdp' ? 'bottom-28 lg:bottom-6' : 'bottom-15 lg:bottom-6'
+          }`}
+        >
+          <ArrowUp size={15} />
+        </button>
+      )}
     </div>
   );
 };

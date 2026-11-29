@@ -4,7 +4,7 @@ import {
   CreditCard, Sparkles, MapPin, Phone, Mail, User 
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { SHIPBUBBLE_COURIERS } from '../data/products';
+import { SHIPBUBBLE_COURIERS, getVariantPrice } from '../data/products';
 
 export const CheckoutPage = () => {
   const { 
@@ -389,7 +389,7 @@ export const CheckoutPage = () => {
                     </p>
                   </div>
                   <span className="text-xs sm:text-sm font-bold text-neutral-900">
-                    ${item.product.price * item.quantity}.00
+                    ${(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toFixed(2)}
                   </span>
                 </div>
               ))}

@@ -467,3 +467,40 @@ export const SHIPBUBBLE_COURIERS = [
     description: "Hand-delivered in garment bag with scheduled 2-hour delivery window"
   }
 ];
+
+const SIZE_DELTAS = {
+  L: 10,
+  XL: 20,
+  XXL: 25,
+  'EU 43': 15,
+  'EU 44': 15,
+  'EU 45': 20,
+};
+
+/**
+ * Returns the unit price for a product based on selected colorway and size.
+ */
+export const getVariantPrice = (product, selectedColor, selectedSize) => {
+  if (!product) return 0;
+  let colorDelta = 0;
+  if (selectedColor && product.colors?.length > 1) {
+    if (typeof selectedColor.priceDelta === 'number') {
+      colorDelta = selectedColor.priceDelta;
+    } else {
+      const colorIdx = product.colors.findIndex((c) => c.name === selectedColor.name);
+      if (colorIdx === 1) colorDelta = 15;
+      else if (colorIdx >= 2) colorDelta = 25;
+    }
+  }
+
+  let sizeDelta = 0;
+  if (selectedSize) {
+    if (typeof product.sizePriceModifiers?.[selectedSize] === 'number') {
+      sizeDelta = product.sizePriceModifiers[selectedSize];
+    } else if (SIZE_DELTAS[selectedSize]) {
+      sizeDelta = SIZE_DELTAS[selectedSize];
+    }
+  }
+
+  return product.price + colorDelta + sizeDelta;
+};

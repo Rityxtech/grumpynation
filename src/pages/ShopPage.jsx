@@ -72,12 +72,12 @@ export const ShopPage = () => {
             <h1 className="font-display text-2xl sm:text-3xl 2xl:text-4xl font-normal text-[#0B0B0B]">
               The Haute Collection
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-relaxed">
+            <p className="hidden sm:block text-sm text-neutral-600 mt-1 leading-relaxed">
               Tailored outerwear, French calfskin footwear, and leather goods ready for dispatch.
             </p>
           </div>
 
-          <span className="text-xs font-mono text-neutral-500">
+          <span className="hidden sm:inline text-xs font-mono text-neutral-500">
             Showing {filteredProducts.length} of {PRODUCTS.length} curated pieces
           </span>
         </div>
@@ -212,7 +212,7 @@ export const ShopPage = () => {
 
             return (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 mt-2">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 md:gap-5 mt-2">
                   {paginatedProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
@@ -261,15 +261,6 @@ export const ShopPage = () => {
                       <ChevronRight size={14} />
                     </button>
                   </nav>
-
-                  <button
-                    type="button"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="h-9 px-3.5 rounded-xl border border-[#E5E4DE] bg-white text-xs font-semibold text-neutral-800 hover:border-black transition-colors flex items-center gap-1.5"
-                  >
-                    <span>Top</span>
-                    <ArrowUp size={13} />
-                  </button>
                 </div>
               </>
             );

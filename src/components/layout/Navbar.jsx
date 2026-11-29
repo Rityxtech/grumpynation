@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Search, ShoppingBag, Heart, Menu, X, ArrowRight, Truck, User, LogOut } from 'lucide-react';
+import {
+  Search, ShoppingBag, Heart, Menu, X, ArrowRight, Truck, User, LogOut,
+  Home, Compass, Sparkles, Package, Info, Shirt, Footprints, Briefcase, Glasses, ChevronRight
+} from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
 import { PRODUCTS } from '../../data/products';
 
@@ -16,7 +19,9 @@ export const Navbar = () => {
     setSearchQuery,
     openPdp,
     user,
-    logout
+    logout,
+    selectedCategory,
+    setSelectedCategory
   } = useShop();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -147,13 +152,23 @@ export const Navbar = () => {
           </div>
 
           {/* Center: Luxury Monogram & Brand Name */}
-          <div className="text-center cursor-pointer select-none shrink-0" onClick={() => navigateTo('home')}>
-            <h1 className="font-display text-xl sm:text-3xl md:text-4xl 2xl:text-5xl font-normal tracking-[0.14em] sm:tracking-[0.2em] text-[#0B0B0B] leading-none whitespace-nowrap">
-              GROMPY
-            </h1>
-            <p className="text-[8px] sm:text-[10px] 2xl:text-xs font-mono tracking-[0.18em] sm:tracking-[0.3em] uppercase text-neutral-600 mt-0.5 leading-none whitespace-nowrap">
-              Atelier Haute Couture
-            </p>
+          <div
+            className="flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none shrink-0"
+            onClick={() => navigateTo('home')}
+          >
+            <img
+              src="/grumpylogo.png"
+              alt="Grumpy Nation Crest"
+              className="h-10 sm:h-12 md:h-13 2xl:h-14 w-auto object-contain shrink-0 scale-110 origin-center"
+            />
+            <div className="text-left">
+              <h1 className="font-display text-lg sm:text-3xl md:text-4xl 2xl:text-5xl font-normal tracking-[0.14em] sm:tracking-[0.2em] text-[#0B0B0B] leading-none whitespace-nowrap">
+                GROMPY
+              </h1>
+              <p className="text-[7.5px] sm:text-[10px] 2xl:text-xs font-mono tracking-[0.16em] sm:tracking-[0.3em] uppercase text-neutral-600 mt-0.5 leading-none whitespace-nowrap">
+                Atelier Haute Couture
+              </p>
+            </div>
           </div>
 
           {/* Right: Actions (Search, Wishlist, Bag) */}
@@ -216,18 +231,18 @@ export const Navbar = () => {
               </button>
             )}
 
-            {/* Shopping Bag Trigger */}
+            {/* Shopping Cart Trigger */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-4 sm:py-1.5 bg-black text-white rounded-full hover:bg-neutral-800 transition-all shadow-md active:scale-95"
-              aria-label="Shopping bag"
+              className="relative flex items-center gap-1 sm:gap-2 px-2 py-1 sm:px-4 sm:py-1.5 bg-black text-white rounded-full hover:bg-neutral-800 transition-all shadow-md active:scale-95 shrink-0"
+              aria-label="Shopping cart"
             >
-              <ShoppingBag size={16} strokeWidth={1.8} className="sm:w-[18px] sm:h-[18px]" />
+              <ShoppingBag size={15} strokeWidth={1.8} className="sm:w-[18px] sm:h-[18px] shrink-0" />
               <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider">
-                Bag
+                Cart
               </span>
-              <span className="h-4 w-4 sm:h-5 sm:w-5 bg-white text-black text-[10px] sm:text-[11px] font-mono font-bold rounded-full flex items-center justify-center">
-                {cartCount}
+              <span className="h-4 min-w-4 px-1 sm:h-5 sm:min-w-5 sm:px-1.5 bg-white text-black text-[9.5px] sm:text-[11px] font-mono font-bold rounded-full flex items-center justify-center leading-none whitespace-nowrap">
+                {cartCount > 100 ? '100+' : cartCount}
               </span>
             </button>
           </div>
@@ -235,110 +250,193 @@ export const Navbar = () => {
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm"
-          />
+      {/* Standard Mobile Slide-In / Slide-Out Sidebar Drawer */}
+      <div
+        aria-hidden={!mobileMenuOpen}
+        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        {/* Backdrop */}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 bg-black/45 backdrop-blur-sm"
+        />
 
-          <div 
-            className="relative w-4/5 max-w-xs bg-white h-full shadow-2xl flex flex-col p-6 z-10 overscroll-contain animate-in slide-in-from-left duration-300"
-            style={{ overscrollBehavior: 'contain' }}
-          >
-            <div className="flex items-center justify-between pb-6 border-b border-neutral-100">
-              <span className="font-display text-2xl font-normal tracking-widest">
-                GROMPY
+        {/* Sliding Panel */}
+        <aside
+          aria-label="Mobile Navigation Sidebar"
+          className={`relative w-[80%] max-w-[300px] bg-white h-full shadow-2xl flex flex-col z-10 overscroll-contain transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+          style={{ overscrollBehavior: 'contain' }}
+        >
+          {/* Drawer Header */}
+          <div className="px-4 py-3.5 border-b border-[#EAE9E4] flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                navigateTo('home');
+              }}
+              className="flex items-center gap-1.5"
+            >
+              <img
+                src="/grumpylogo.png"
+                alt="Grumpy Nation Crest"
+                className="h-8 w-auto object-contain shrink-0"
+              />
+              <div className="text-left">
+                <span className="font-display text-lg tracking-[0.16em] text-[#0B0B0B] leading-none block">
+                  GROMPY
+                </span>
+                <span className="text-[8px] font-mono tracking-[0.18em] uppercase text-neutral-500 leading-none block mt-0.5">
+                  Atelier Haute Couture
+                </span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="h-8 w-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-black hover:bg-neutral-100 transition-colors"
+              aria-label="Close navigation menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {/* Scrollable Nav Body */}
+          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+            {/* Primary Navigation */}
+            <div>
+              <span className="px-2.5 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 block mb-1.5">
+                Menu
               </span>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-neutral-500 hover:text-black"
-              >
-                <X size={20} />
-              </button>
+              <nav className="space-y-1">
+                {[
+                  { id: 'home', label: 'Runway Home', icon: Home },
+                  { id: 'shop', label: 'Full Collection', icon: Compass },
+                  { id: 'lookbook', label: 'Shop The Look', icon: Sparkles },
+                  { id: 'orders', label: 'My Orders', icon: Package },
+                  { id: 'order-tracking', label: 'Order Tracking', icon: Truck, live: true },
+                  { id: 'about', label: 'About Us', icon: Info },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  const isActive =
+                    activePage === item.id ||
+                    (item.id === 'orders' && activePage === 'order-details');
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        if (item.id === 'shop') setSelectedCategory('all');
+                        setMobileMenuOpen(false);
+                        navigateTo(item.id);
+                      }}
+                      className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-xs font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#0B0B0B] text-white shadow-sm'
+                          : 'text-neutral-700 hover:bg-[#FAF9F6] hover:text-black'
+                      }`}
+                    >
+                      <Icon size={17} strokeWidth={isActive ? 2 : 1.75} className="shrink-0" />
+                      <span className="flex-1 text-left truncate">{item.label}</span>
+                      {item.live ? (
+                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#0F52FF] text-white font-bold">
+                          LIVE
+                        </span>
+                      ) : (
+                        <ChevronRight size={14} className={isActive ? 'text-white/70' : 'text-neutral-400'} />
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
             </div>
 
-            <nav className="flex-1 py-8 flex flex-col gap-6 text-sm font-medium uppercase tracking-wider text-neutral-800">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigateTo('home');
-                }}
-                className="text-left py-2 hover:text-black transition-colors"
-              >
-                Runway Home
-              </button>
+            {/* Collections Quick Links */}
+            <div className="pt-3 border-t border-[#F0EFEA]">
+              <span className="px-2.5 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 block mb-1.5">
+                Collections
+              </span>
+              <nav className="space-y-1">
+                {[
+                  { id: 'Apparel', label: 'Ready-To-Wear', icon: Shirt },
+                  { id: 'Footwear', label: 'Shoes & Derbies', icon: Footprints },
+                  { id: 'Leather Goods', label: 'Leather Bags', icon: Briefcase },
+                  { id: 'Accessories', label: 'Accessories', icon: Glasses },
+                ].map((cat) => {
+                  const Icon = cat.icon;
+                  const isActive = activePage === 'shop' && selectedCategory === cat.id;
 
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigateTo('shop');
-                }}
-                className="text-left py-2 hover:text-black transition-colors"
-              >
-                Full Collection
-              </button>
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(cat.id);
+                        setMobileMenuOpen(false);
+                        navigateTo('shop');
+                      }}
+                      className={`w-full h-9 px-3 rounded-xl flex items-center gap-3 text-xs transition-colors ${
+                        isActive
+                          ? 'bg-[#FAF9F6] text-black font-semibold border border-[#E5E4DE]'
+                          : 'text-neutral-600 hover:bg-[#FAF9F6] hover:text-black'
+                      }`}
+                    >
+                      <Icon size={16} strokeWidth={1.65} className="shrink-0" />
+                      <span className="flex-1 text-left truncate">{cat.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
 
+          {/* Bottom Account Footer */}
+          <div className="p-3.5 border-t border-[#EAE9E4] bg-[#FAF9F6]">
+            {user ? (
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="h-9 w-9 rounded-full bg-black text-white flex items-center justify-center shrink-0">
+                    <User size={16} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-neutral-900 truncate">{user.name}</p>
+                    <p className="text-[10px] text-neutral-500 truncate">{user.email}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    logout();
+                  }}
+                  className="p-2 rounded-lg text-neutral-500 hover:text-red-600 hover:bg-white transition-colors shrink-0"
+                  aria-label="Sign out"
+                >
+                  <LogOut size={16} />
+                </button>
+              </div>
+            ) : (
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigateTo('lookbook');
-                }}
-                className="text-left py-2 hover:text-black transition-colors"
-              >
-                Shop The Look
-              </button>
-
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigateTo('about');
-                }}
-                className="text-left py-2 hover:text-black transition-colors"
-              >
-                About Us
-              </button>
-
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigateTo('orders');
-                }}
-                className="text-left py-2 hover:text-black transition-colors"
-              >
-                My Orders
-              </button>
-
-              <button
+                type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   navigateTo('login');
                 }}
-                className="text-left py-2 hover:text-black transition-colors"
+                className="w-full h-10 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
               >
-                {user ? `Account (${user.name})` : 'Sign In / Create Account'}
+                <User size={14} />
+                <span>Sign In / Create Account</span>
               </button>
-
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigateTo('order-tracking');
-                }}
-                className="text-left py-2 text-[#0F52FF] flex items-center justify-between"
-              >
-                <span>Live Order Tracking</span>
-                <span className="text-[10px] px-2 py-0.5 bg-[#0F52FF] text-white rounded-full">ACTIVE</span>
-              </button>
-            </nav>
-
-            <div className="pt-6 border-t border-neutral-100 text-xs text-neutral-500 font-mono">
-              <p className="text-neutral-800 font-semibold mb-1">Express Atelier Fulfillment</p>
-              <p>Same-day dispatch for orders confirmed before 4:00 PM.</p>
-            </div>
+            )}
           </div>
-        </div>
-      )}
+        </aside>
+      </div>
     </>
   );
 };

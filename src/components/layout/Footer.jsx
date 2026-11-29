@@ -18,7 +18,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#0B0B0B] text-white pt-6 sm:pt-8 pb-20 lg:pb-5 border-t border-neutral-900 w-full">
+    <footer className="bg-[#0B0B0B] text-white pt-6 sm:pt-8 pb-16 lg:pb-5 border-t border-neutral-900 w-full">
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         
         {/* Top 4-Column Luxury Reassurance Strip (Compact) */}
@@ -85,9 +85,16 @@ export const Footer = () => {
           
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-4">
-            <span className="font-display text-2xl sm:text-3xl tracking-[0.2em] font-normal text-white">
-              GROMPY
-            </span>
+            <div className="inline-flex items-center gap-2">
+              <img
+                src="/grumpylogo.png"
+                alt="Grumpy Nation Crest"
+                className="h-11 sm:h-12 w-auto object-contain shrink-0 brightness-110 contrast-110"
+              />
+              <span className="font-display text-2xl sm:text-3xl tracking-[0.2em] font-normal text-white leading-none">
+                GROMPY
+              </span>
+            </div>
             <p className="text-xs text-neutral-400 mt-2 max-w-sm leading-relaxed">
               An independent luxury fashion house dedicated to architectural silhouettes, timeless tailoring, and uncompromising materiality.
             </p>
