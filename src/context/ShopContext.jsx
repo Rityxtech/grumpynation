@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { PRODUCTS, SHIPBUBBLE_COURIERS, getVariantPrice } from '../data/products';
 
 const ShopContext = createContext();
@@ -91,6 +91,16 @@ export const ShopProvider = ({ children }) => {
 
   // UI Overlays & Drawers (per modern-web-guidance)
   const [isCartOpen, setIsCartOpenState] = useState(false);
+  const [isPageTransitioning, setIsPageTransitioning] = useState(false);
+  const transitionTimerRef = useRef(null);
+
+  const triggerPageLoader = (duration = 380) => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    setIsPageTransitioning(true);
+    transitionTimerRef.current = setTimeout(() => {
+      setIsPageTransitioning(false);
+    }, duration);
+  };
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -233,6 +243,7 @@ export const ShopProvider = ({ children }) => {
 
       setActivePage((prevPage) => {
         if (prevPage !== route.page) {
+          triggerPageLoader(340);
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
         return route.page;
@@ -275,6 +286,9 @@ export const ShopProvider = ({ children }) => {
     if (page === 'order-tracking' && !paramOverride) setTrackedOrderState(null);
     const param = paramOverride || (page === 'pdp' ? (product || selectedProduct)?.id : null);
     pushRouteHash(page, param);
+    if (page !== activePage || product) {
+      triggerPageLoader(380);
+    }
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setIsCartOpenState(false);
@@ -433,6 +447,7 @@ export const ShopProvider = ({ children }) => {
         setSearchQuery,
         isCartOpen,
         setIsCartOpen,
+        isPageTransitioning,
         isMobileMenuOpen,
         setIsMobileMenuOpen,
         isFilterSheetOpen,

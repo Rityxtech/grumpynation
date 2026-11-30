@@ -6,6 +6,7 @@ import { Sidebar } from './components/layout/Sidebar';
 import { Footer } from './components/layout/Footer';
 import { MobileBottomDock } from './components/layout/MobileBottomDock';
 import { CartDrawer } from './components/cart/CartDrawer';
+import { PageLoader } from './components/ui/PageLoader';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -33,6 +34,7 @@ const MainContent = () => {
 
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-clip">
+      <PageLoader />
       <Navbar />
       <CartDrawer />
 
