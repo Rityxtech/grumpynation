@@ -171,11 +171,11 @@ export const ProductDetailPage = () => {
               {/* Price Row (Updates live with colorway, size, quantity & selected courier) */}
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mt-1.5 sm:mt-2">
                 <span className="text-xl sm:text-2xl font-bold text-[#0B0B0B]">
-                  ${itemsSubtotal.toFixed(2)}
+                  ?{Number(itemsSubtotal).toLocaleString('en-NG')}
                 </span>
                 {displayOriginalPrice && (
                   <span className="text-xs text-neutral-500 line-through">
-                    ${displayOriginalPrice.toFixed(2)}
+                    ?{Number(displayOriginalPrice).toLocaleString('en-NG')}
                   </span>
                 )}
                 <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
@@ -183,9 +183,9 @@ export const ProductDetailPage = () => {
                 </span>
               </div>
               <p className="hidden sm:block text-[11px] text-neutral-600 mt-1 font-mono">
-                Est. Total: <strong className="text-neutral-900">${estimatedTotal.toFixed(2)}</strong>{' '}
+                Est. Total: <strong className="text-neutral-900">?{Number(estimatedTotal).toLocaleString('en-NG')}</strong>{' '}
                 <span className="text-neutral-500">
-                  ({shippingEstimate === 0 ? 'Free Shipping' : `+$${shippingEstimate.toFixed(2)} ${selectedCourier?.name || 'Delivery'}`})
+                  ({shippingEstimate === 0 ? 'Free Shipping' : `+?${Number(shippingEstimate).toLocaleString('en-NG')} ${selectedCourier?.name || 'Delivery'}`})
                 </span>
               </p>
             </div>
@@ -301,7 +301,7 @@ export const ProductDetailPage = () => {
                     ) : (
                       <>
                         <ShoppingBag size={14} className="shrink-0" />
-                        <span className="truncate">Add to Cart • ${itemsSubtotal.toFixed(0)}</span>
+                        <span className="truncate">Add to Cart • ?{Number(itemsSubtotal).toLocaleString('en-NG')}</span>
                       </>
                     )}
                   </button>

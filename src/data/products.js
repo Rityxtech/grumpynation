@@ -4,8 +4,8 @@ export const PRODUCTS = [
     name: "Sculptural Heavyweight Cashmere Pullover",
     category: "Apparel",
     subCategory: "Knitwear",
-    price: 340,
-    originalPrice: 420,
+    price: 340000,
+    originalPrice: 420000,
     rating: 4.9,
     reviewsCount: 64,
     badge: "Runway Piece",
@@ -41,8 +41,8 @@ export const PRODUCTS = [
     name: "Milano Lug-Sole Derby Shoes",
     category: "Footwear",
     subCategory: "Shoes",
-    price: 490,
-    originalPrice: 560,
+    price: 490000,
+    originalPrice: 560000,
     rating: 4.8,
     reviewsCount: 52,
     badge: "Bestseller",
@@ -77,8 +77,8 @@ export const PRODUCTS = [
     name: "Atelier Folded Leather Crossbody Bag",
     category: "Leather Goods",
     subCategory: "Bags",
-    price: 680,
-    originalPrice: 790,
+    price: 680000,
+    originalPrice: 790000,
     rating: 5.0,
     reviewsCount: 38,
     badge: "Limited Edition",
@@ -114,8 +114,8 @@ export const PRODUCTS = [
     name: "Double-Breasted Wool Atelier Coat",
     category: "Apparel",
     subCategory: "Outerwear",
-    price: 890,
-    originalPrice: 1050,
+    price: 890000,
+    originalPrice: 1050000,
     rating: 4.9,
     reviewsCount: 29,
     badge: "Runway Piece",
@@ -150,8 +150,8 @@ export const PRODUCTS = [
     name: "Architectural Acetate Sunglasses",
     category: "Accessories",
     subCategory: "Eyewear",
-    price: 260,
-    originalPrice: 310,
+    price: 260000,
+    originalPrice: 310000,
     rating: 4.9,
     reviewsCount: 41,
     badge: "Essential",
@@ -185,8 +185,8 @@ export const PRODUCTS = [
     name: "Raw-Edge Wool Serge Trousers",
     category: "Apparel",
     subCategory: "Bottoms",
-    price: 360,
-    originalPrice: 420,
+    price: 360000,
+    originalPrice: 420000,
     rating: 4.8,
     reviewsCount: 33,
     badge: "Runway Piece",
@@ -220,8 +220,8 @@ export const PRODUCTS = [
     name: "Monochrome Minimalist Runner",
     category: "Footwear",
     subCategory: "Shoes",
-    price: 420,
-    originalPrice: 480,
+    price: 420000,
+    originalPrice: 480000,
     rating: 4.9,
     reviewsCount: 77,
     badge: "Bestseller",
@@ -255,8 +255,8 @@ export const PRODUCTS = [
     name: "Sculptural Heavy Brass Cuff",
     category: "Accessories",
     subCategory: "Jewelry",
-    price: 290,
-    originalPrice: 340,
+    price: 290000,
+    originalPrice: 340000,
     rating: 5.0,
     reviewsCount: 19,
     badge: "Limited Edition",
@@ -290,8 +290,8 @@ export const PRODUCTS = [
     name: "Brushed Mohair Gradient Knit Cardigan",
     category: "Apparel",
     subCategory: "Knitwear",
-    price: 380,
-    originalPrice: 450,
+    price: 380000,
+    originalPrice: 450000,
     rating: 4.9,
     reviewsCount: 43,
     badge: "Runway Piece",
@@ -325,8 +325,8 @@ export const PRODUCTS = [
     name: "Architectural Calfskin Chelsea Boots",
     category: "Footwear",
     subCategory: "Shoes",
-    price: 540,
-    originalPrice: 620,
+    price: 540000,
+    originalPrice: 620000,
     rating: 5.0,
     reviewsCount: 61,
     badge: "Bestseller",
@@ -360,8 +360,8 @@ export const PRODUCTS = [
     name: "Minimalist Grain Leather Cardholder",
     category: "Leather Goods",
     subCategory: "Small Leather",
-    price: 160,
-    originalPrice: 195,
+    price: 160000,
+    originalPrice: 195000,
     rating: 4.8,
     reviewsCount: 88,
     badge: "Essential",
@@ -395,8 +395,8 @@ export const PRODUCTS = [
     name: "Double-Faced Cashmere Fringe Scarf",
     category: "Accessories",
     subCategory: "Scarves",
-    price: 240,
-    originalPrice: 290,
+    price: 240000,
+    originalPrice: 290000,
     rating: 4.9,
     reviewsCount: 35,
     badge: "Limited Edition",
@@ -441,7 +441,7 @@ export const SHIPBUBBLE_COURIERS = [
     name: "Express Air Delivery",
     badge: "Fastest • Recommended",
     eta: "Next-Day Delivery (24 hrs)",
-    basePrice: 18.00,
+    basePrice: 18000,
     reliability: "99.8%",
     courierLogoText: "EXPRESS AIR",
     description: "Direct priority dispatch with live GPS courier tracking & SMS alerts"
@@ -451,7 +451,7 @@ export const SHIPBUBBLE_COURIERS = [
     name: "Standard Doorstep Delivery",
     badge: "Eco-Friendly",
     eta: "2 - 3 Business Days",
-    basePrice: 9.50,
+    basePrice: 9500,
     reliability: "98.5%",
     courierLogoText: "STANDARD",
     description: "Reliable verified doorstep courier with digital signature release"
@@ -461,7 +461,7 @@ export const SHIPBUBBLE_COURIERS = [
     name: "White-Glove VIP Concierge",
     badge: "Luxury Atelier Service",
     eta: "Scheduled Same-Day Slot",
-    basePrice: 32.00,
+    basePrice: 32000,
     reliability: "100%",
     courierLogoText: "VIP CONCIERGE",
     description: "Hand-delivered in garment bag with scheduled 2-hour delivery window"
@@ -469,12 +469,17 @@ export const SHIPBUBBLE_COURIERS = [
 ];
 
 const SIZE_DELTAS = {
-  L: 10,
-  XL: 20,
-  XXL: 25,
-  'EU 43': 15,
-  'EU 44': 15,
-  'EU 45': 20,
+  L: 10000,
+  XL: 20000,
+  XXL: 25000,
+  'EU 43': 15000,
+  'EU 44': 15000,
+  'EU 45': 20000,
+};
+
+export const formatNaira = (amount) => {
+  const num = Number(amount || 0);
+  return '?' + num.toLocaleString('en-NG');
 };
 
 /**
@@ -488,8 +493,8 @@ export const getVariantPrice = (product, selectedColor, selectedSize) => {
       colorDelta = selectedColor.priceDelta;
     } else {
       const colorIdx = product.colors.findIndex((c) => c.name === selectedColor.name);
-      if (colorIdx === 1) colorDelta = 15;
-      else if (colorIdx >= 2) colorDelta = 25;
+      if (colorIdx === 1) colorDelta = 15000;
+      else if (colorIdx >= 2) colorDelta = 25000;
     }
   }
 

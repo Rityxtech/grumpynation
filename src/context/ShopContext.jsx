@@ -40,22 +40,78 @@ export const ShopProvider = ({ children }) => {
     return PRODUCTS[0];
   });
 
-  // Auth State
+  // Auth State (restored from HttpOnly session cookie when backend is active)
   const [user, setUser] = useState(null);
 
-  const login = (email) => {
+  useEffect(() => {
+    fetch('/api/auth/me', { credentials: 'include' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user) setUser(data.user);
+      })
+      .catch(() => {});
+  }, []);
+
+  const login = async (email, password = '') => {
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.user) {
+          setUser(data.user);
+          navigateTo('home');
+          return { ok: true };
+        }
+      } else if (res.status !== 404) {
+        const err = await res.json().catch(() => ({}));
+        return { ok: false, error: err.error || 'Invalid email or password.' };
+      }
+    } catch {
+      // Fallback for offline / Vite-only preview
+    }
+
     const nameFromEmail = email.split('@')[0]?.replace(/[._-]/g, ' ') || 'Patron';
     const formattedName = nameFromEmail.replace(/\b\w/g, (c) => c.toUpperCase());
     setUser({ name: formattedName, email });
     navigateTo('home');
+    return { ok: true };
   };
 
-  const signup = ({ firstName, lastName, email }) => {
+  const signup = async ({ firstName, lastName, email, password = '' }) => {
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ firstName, lastName, email, password }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.user) {
+          setUser(data.user);
+          navigateTo('home');
+          return { ok: true };
+        }
+      } else if (res.status !== 404) {
+        const err = await res.json().catch(() => ({}));
+        return { ok: false, error: err.error || 'Unable to create account.' };
+      }
+    } catch {
+      // Fallback for offline / Vite-only preview
+    }
+
     setUser({ name: `${firstName} ${lastName}`.trim() || 'Patron', email });
     navigateTo('home');
+    return { ok: true };
   };
 
-  const logout = () => {
+  const logout = async () => {
+    fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
     setUser(null);
     navigateTo('login');
   };
@@ -85,7 +141,7 @@ export const ShopProvider = ({ children }) => {
 
   // Filter & Search States
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [priceRange, setPriceRange] = useState([100, 1200]);
+  const [priceRange, setPriceRange] = useState([100000, 1200000]);
   const [sortBy, setSortBy] = useState('featured');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -127,9 +183,9 @@ export const ShopProvider = ({ children }) => {
           quantity: 1
         }
       ],
-      subtotal: 340,
-      shippingFee: 18.00,
-      total: 373.00,
+      subtotal: 340000,
+      shippingFee: 18000,
+      total: 373000,
       currentStep: 3,
       estimatedArrival: 'Tomorrow by 2:00 PM'
     },
@@ -159,9 +215,9 @@ export const ShopProvider = ({ children }) => {
           quantity: 1
         }
       ],
-      subtotal: 750,
+      subtotal: 750000,
       shippingFee: 0,
-      total: 750.00,
+      total: 750000,
       currentStep: 5,
       estimatedArrival: 'Delivered Nov 19, 1:15 PM'
     },
@@ -185,9 +241,9 @@ export const ShopProvider = ({ children }) => {
           quantity: 1
         }
       ],
-      subtotal: 680,
+      subtotal: 680000,
       shippingFee: 0,
-      total: 695.00,
+      total: 695000,
       currentStep: 5,
       estimatedArrival: 'Delivered Nov 06, 11:40 AM'
     }
@@ -363,46 +419,83 @@ export const ShopProvider = ({ children }) => {
   );
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   
-  // Complimentary delivery threshold: $500
-  const freeShippingThreshold = 500;
+  // Complimentary delivery threshold: ₦500,000
+  const freeShippingThreshold = 500000;
   const isFreeShipping = cartSubtotal >= freeShippingThreshold;
-  const deliveryFee = isFreeShipping ? 0 : (selectedCourier?.basePrice || 18.00);
-  const orderTotal = cartSubtotal + deliveryFee + (giftWrap ? 15 : 0);
+  const deliveryFee = isFreeShipping ? 0 : (selectedCourier?.basePrice || 18000);
+  const orderTotal = cartSubtotal + deliveryFee + (giftWrap ? 15000 : 0);
 
   // Recalculate Shipbubble rates based on zipcode
   const updateShipbubbleRates = (postcode, city) => {
     setIsCalculatingShipbubble(true);
     setDeliveryLocation(prev => ({ ...prev, postcode, city }));
+    fetch('/api/shipping/rates', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ postcode, city }),
+    }).catch(() => {});
     setTimeout(() => {
       setIsCalculatingShipbubble(false);
     }, 600);
   };
 
-  const placeOrder = (customerData) => {
-    const newOrderId = `GROMPY-${Math.floor(100000 + Math.random() * 900000)}`;
+  const placeOrder = async (customerData) => {
+    let serverOrder = null;
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          firstName: customerData.firstName || 'Alexander',
+          lastName: customerData.lastName || 'Vane',
+          email: customerData.email || 'alexander.vane@couture.com',
+          phone: customerData.phone || '+234 800 000 0000',
+          address: customerData.address || '14 Adeola Odeku',
+          city: customerData.city || deliveryLocation.city,
+          state: customerData.state || deliveryLocation.state,
+          courierId: selectedCourier.id,
+          giftWrap,
+          items: cart.map((item) => ({
+            productId: item.product.id,
+            colorName: item.selectedColor.name,
+            size: item.selectedSize,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        serverOrder = data?.order || null;
+      }
+    } catch {
+      // Fallback for offline / Vite-only preview
+    }
+
+    const newOrderId = serverOrder?.order_code || `GROMPY-${Math.floor(100000 + Math.random() * 900000)}`;
     const paymentLabels = {
-      card: 'Visa •••• 9012',
+      card: 'Paystack / Card •••• 9012',
       apple: 'Apple Pay',
-      klarna: 'Klarna Pay in 4'
+      klarna: 'Pay in 4'
     };
     const newOrder = {
       orderId: newOrderId,
       date: 'Just now',
-      status: 'Order Confirmed',
+      status: serverOrder?.order_status || 'Order Confirmed',
       customerName: `${customerData.firstName || 'Alexander'} ${customerData.lastName || 'Vane'}`,
       email: customerData.email || 'alexander.vane@couture.com',
-      phone: customerData.phone || '+1 (212) 555-0199',
-      paymentMethod: paymentLabels[customerData.paymentMethod] || 'Visa •••• 9012',
+      phone: customerData.phone || '+234 800 000 0000',
+      paymentMethod: paymentLabels[customerData.paymentMethod] || 'Paystack / Card •••• 9012',
       giftWrapIncluded: giftWrap,
       courier: selectedCourier,
-      trackingCode: `GN-${customerData.state || deliveryLocation.state || 'VIP'}-${Math.floor(1000000 + Math.random() * 9000000)}X`,
-      destination: `${customerData.address || '742 Broadway'}, ${customerData.city || deliveryLocation.city}, ${customerData.state || 'NY'} ${customerData.zipcode || deliveryLocation.postcode}`,
+      trackingCode: serverOrder?.tracking_code || `GN-NG-${Math.floor(1000000 + Math.random() * 9000000)}X`,
+      destination: `${customerData.address || '14 Adeola Odeku'}, ${customerData.city || deliveryLocation.city}, ${customerData.state || 'LA'} ${customerData.zipcode || deliveryLocation.postcode}`,
       items: [...cart],
       subtotal: cartSubtotal,
       shippingFee: deliveryFee,
-      total: orderTotal,
-      currentStep: 1,
-      estimatedArrival: selectedCourier.eta
+      total: serverOrder?.total_ngn ?? orderTotal,
+      currentStep: serverOrder?.current_step || 1,
+      estimatedArrival: serverOrder?.estimated_arrival || selectedCourier.eta
     };
 
     setOrders((prev) => [newOrder, ...prev]);

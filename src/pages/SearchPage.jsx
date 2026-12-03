@@ -231,7 +231,7 @@ export const SearchPage = () => {
                     </h3>
                     <div className="flex items-center justify-between mt-1.5">
                       <span className="text-xs sm:text-sm font-bold text-neutral-900">
-                        ${item.price}.00
+                        ?{Number(item.price).toLocaleString('en-NG')}
                       </span>
                       <span className="text-[11px] font-mono text-neutral-500">
                         <span className="text-amber-500">★</span> {item.rating}

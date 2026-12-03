@@ -155,7 +155,7 @@ export const ShipbubbleEstimator = ({ compact = false, showCourierSelection = tr
                   {isFreeShipping ? (
                     <span className="text-emerald-600 font-semibold">FREE</span>
                   ) : (
-                    `$${price.toFixed(2)}`
+                    `₦${Number(price).toLocaleString('en-NG')}`
                   )}
                 </span>
               </div>
@@ -169,7 +169,7 @@ export const ShipbubbleEstimator = ({ compact = false, showCourierSelection = tr
         <div className="mt-2 text-[11px] text-neutral-500 flex items-center justify-between">
           <span>Est. Delivery: <strong>{selectedCourier.eta}</strong></span>
           <span className="font-semibold text-neutral-800">
-            {isFreeShipping ? 'Complimentary' : `$${selectedCourier.basePrice}.00`}
+            {isFreeShipping ? 'Complimentary' : `₦${Number(selectedCourier.basePrice).toLocaleString('en-NG')}`}
           </span>
         </div>
       )}

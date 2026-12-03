@@ -204,7 +204,7 @@ export const HomePage = () => {
             <div key={dup} className="flex items-center gap-8 shrink-0">
               <span className="flex items-center gap-2"><Sparkles size={12} className="text-[#C8A45D]" /> NEW SEASON &apos;26 RUNWAY ARRIVALS</span>
               <span>•</span>
-              <span className="flex items-center gap-2"><Truck size={12} className="text-[#0F52FF]" /> COMPLIMENTARY EXPRESS DELIVERY OVER $500</span>
+              <span className="flex items-center gap-2"><Truck size={12} className="text-[#0F52FF]" /> COMPLIMENTARY EXPRESS DELIVERY OVER ₦500,000</span>
               <span>•</span>
               <span>SAME-DAY ATELIER DISPATCH BEFORE 4 PM</span>
               <span>•</span>
@@ -437,10 +437,10 @@ export const HomePage = () => {
                 {PRODUCTS[8].description}
               </p>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-2">
-                <span className="text-lg sm:text-xl font-bold text-white">${PRODUCTS[8].price}.00</span>
-                <span className="text-[11px] sm:text-xs text-neutral-500 line-through">${PRODUCTS[8].originalPrice}.00</span>
+                <span className="text-lg sm:text-xl font-bold text-white">?{Number(PRODUCTS[8].price).toLocaleString('en-NG')}</span>
+                <span className="text-[11px] sm:text-xs text-neutral-500 line-through">?{Number(PRODUCTS[8].originalPrice).toLocaleString('en-NG')}</span>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-800 whitespace-nowrap">
-                  Save $70.00
+                  Save ?70,000
                 </span>
               </div>
             </div>
@@ -613,7 +613,7 @@ export const HomePage = () => {
                       {activeHotspot.name}
                     </h4>
                     <p className="text-[11px] sm:text-sm font-bold text-neutral-900 mt-0.5">
-                      ${activeHotspot.price}.00
+                      ?{Number(activeHotspot.price).toLocaleString('en-NG')}
                     </p>
                   </div>
 

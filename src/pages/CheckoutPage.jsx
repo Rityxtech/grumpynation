@@ -257,7 +257,7 @@ export const CheckoutPage = () => {
                       {isFreeShipping ? (
                         <span className="text-emerald-600">FREE</span>
                       ) : (
-                        `$${price.toFixed(2)}`
+                        `?${Number(price).toLocaleString('en-NG')}`
                       )}
                     </span>
                   </div>
@@ -315,7 +315,7 @@ export const CheckoutPage = () => {
                   }`}
                 >
                   <span className="text-xs sm:text-sm font-bold block mb-0.5">Klarna.</span>
-                  <span className="text-xs sm:text-sm">4x $89.50</span>
+                  <span className="text-xs sm:text-sm">Pay in 4</span>
                 </button>
               </div>
 
@@ -389,7 +389,7 @@ export const CheckoutPage = () => {
                     </p>
                   </div>
                   <span className="text-xs sm:text-sm font-bold text-neutral-900">
-                    ${(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toFixed(2)}
+                    ?{Number(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toLocaleString('en-NG')}
                   </span>
                 </div>
               ))}
@@ -399,7 +399,7 @@ export const CheckoutPage = () => {
             <div className="space-y-2.5 text-xs sm:text-sm border-t border-[#EAE9E4] pt-4 text-neutral-600">
               <div className="flex justify-between">
                 <span>Items Subtotal</span>
-                <span className="font-semibold text-neutral-900">${cartSubtotal}.00</span>
+                <span className="font-semibold text-neutral-900">?{Number(cartSubtotal).toLocaleString('en-NG')}</span>
               </div>
 
               <div className="flex justify-between">
@@ -411,19 +411,19 @@ export const CheckoutPage = () => {
                   {isFreeShipping ? (
                     <span className="text-emerald-700 font-bold">COMPLIMENTARY</span>
                   ) : (
-                    `$${deliveryFee.toFixed(2)}`
+                    `?${Number(deliveryFee).toLocaleString('en-NG')}`
                   )}
                 </span>
               </div>
 
               <div className="flex justify-between">
                 <span>Bespoke Atelier Gift Packaging</span>
-                <span className="text-neutral-700 font-medium">$15.00</span>
+                <span className="text-neutral-700 font-medium">?15,000</span>
               </div>
 
               <div className="flex justify-between text-base sm:text-lg font-bold text-neutral-900 pt-3 border-t border-[#EAE9E4]">
                 <span>Total Due</span>
-                <span>${orderTotal.toFixed(2)}</span>
+                <span>?{Number(orderTotal).toLocaleString('en-NG')}</span>
               </div>
             </div>
 
@@ -439,7 +439,7 @@ export const CheckoutPage = () => {
                   <span>Confirming Express Dispatch...</span>
                 </div>
               ) : (
-                <span>Place Order • ${orderTotal.toFixed(2)}</span>
+                <span>Place Order • ?{Number(orderTotal).toLocaleString('en-NG')}</span>
               )}
             </button>
 

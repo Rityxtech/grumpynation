@@ -140,11 +140,11 @@ export const ProductCard = ({ product }) => {
         <div className="flex items-baseline justify-between gap-1.5 mt-1.5 pt-1 border-t border-[#F0F0ED]">
           <div className="flex items-baseline gap-1.5 min-w-0">
             <span className="text-xs sm:text-base font-semibold text-[#0B0B0B]">
-              ${product.price}.00
+              ₦{Number(product.price).toLocaleString('en-NG')}
             </span>
             {product.originalPrice && (
               <span className="text-[10px] sm:text-xs text-neutral-500 line-through">
-                ${product.originalPrice}
+                ₦{Number(product.originalPrice).toLocaleString('en-NG')}
               </span>
             )}
           </div>

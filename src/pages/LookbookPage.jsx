@@ -154,7 +154,7 @@ export const LookbookPage = () => {
                       {product.name}
                     </h4>
                     <p className="text-xs sm:text-sm font-bold text-neutral-900 mt-0.5 sm:mt-1">
-                      ${product.price}.00
+                      ?{Number(product.price).toLocaleString('en-NG')}
                     </p>
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export const LookbookPage = () => {
             >
               <Sparkles size={15} className="text-[#C8A45D] shrink-0" />
               <span className="truncate">
-                Add Complete Look to Cart (${currentLook.items.reduce((sum, p) => sum + p.price, 0)}.00)
+                Add Complete Look to Cart (?{Number(currentLook.items.reduce((sum, p) => sum + p.price, 0)).toLocaleString('en-NG')})
               </span>
             </button>
           </div>

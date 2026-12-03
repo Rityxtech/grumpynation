@@ -164,7 +164,7 @@ export const MyOrdersPage = () => {
                     Total Paid
                   </span>
                   <span className="text-base sm:text-lg font-bold text-neutral-900">
-                    ${order.total.toFixed(2)}
+                    ?{Number(order.total).toLocaleString('en-NG')}
                   </span>
                 </div>
 

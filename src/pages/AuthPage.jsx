@@ -47,21 +47,24 @@ export const AuthPage = ({ mode }) => {
     setShowConfirmPassword(false);
   }, [mode]);
 
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
     if (!loginEmail || !loginPassword) {
       setErrorMsg('Please enter both your email and password.');
       return;
     }
-    login(loginEmail);
+    const res = await login(loginEmail, loginPassword);
+    if (res && !res.ok) {
+      setErrorMsg(res.error || 'Invalid email or password.');
+    }
   };
 
-  const handleSignupSubmit = (e) => {
+  const handleSignupSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
-    if (signupPassword.length < 6) {
-      setErrorMsg('Password must be at least 6 characters.');
+    if (signupPassword.length < 8) {
+      setErrorMsg('Password must be at least 8 characters.');
       return;
     }
     if (signupPassword !== signupConfirm) {
@@ -72,7 +75,10 @@ export const AuthPage = ({ mode }) => {
       setErrorMsg('Please agree to the Terms & Conditions and Privacy Policy to continue.');
       return;
     }
-    signup({ firstName, lastName, email: signupEmail });
+    const res = await signup({ firstName, lastName, email: signupEmail, password: signupPassword });
+    if (res && !res.ok) {
+      setErrorMsg(res.error || 'Unable to create account.');
+    }
   };
 
   const handleForgotSubmit = (e) => {

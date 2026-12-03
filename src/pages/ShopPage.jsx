@@ -133,12 +133,12 @@ export const ShopPage = () => {
           {/* Price Selector */}
           <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#E5E4DE] text-xs">
             <span className="text-neutral-500 font-medium text-[11px]">Max:</span>
-            <span className="font-semibold text-neutral-900 text-xs">${priceRange[1]}</span>
+            <span className="font-semibold text-neutral-900 text-xs">₦{Number(priceRange[1]).toLocaleString('en-NG')}</span>
             <input
               type="range"
-              min="200"
-              max="1200"
-              step="50"
+              min="200000"
+              max="1200000"
+              step="50000"
               value={priceRange[1]}
               onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
               className="w-24 accent-black cursor-pointer"
@@ -146,7 +146,7 @@ export const ShopPage = () => {
           </div>
 
           {/* Reset Action */}
-          {(selectedCategory !== 'all' || selectedColorFilter !== 'all' || priceRange[1] < 1200) && (
+          {(selectedCategory !== 'all' || selectedColorFilter !== 'all' || priceRange[1] < 1200000) && (
             <button
               onClick={resetFilters}
               className="flex items-center gap-1 text-xs text-neutral-500 hover:text-black py-1.5 px-3 rounded-lg hover:bg-neutral-100 transition-colors"
@@ -300,14 +300,14 @@ export const ShopPage = () => {
                   Price Limit
                 </span>
                 <span className="text-sm font-bold text-neutral-900">
-                  Up to ${priceRange[1]}
+                  Up to ₦{Number(priceRange[1]).toLocaleString('en-NG')}
                 </span>
               </div>
               <input
                 type="range"
-                min="200"
-                max="1200"
-                step="50"
+                min="200000"
+                max="1200000"
+                step="50000"
                 value={priceRange[1]}
                 onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
                 className="w-full accent-black cursor-pointer"
