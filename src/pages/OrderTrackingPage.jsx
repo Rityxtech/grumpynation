@@ -232,30 +232,36 @@ export const OrderTrackingPage = () => {
                       setLookupInput(recent.trackingCode);
                       setTrackedOrder(recent);
                     }}
-                    className="text-left bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E8E8E4] hover:border-black transition-all flex items-center justify-between gap-3 group"
+                    className="text-left bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E8E8E4] hover:border-black transition-all flex flex-col justify-between gap-3 group"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs sm:text-sm font-mono font-bold text-neutral-900">
-                          #{recent.orderId}
-                        </span>
-                        <span className={`text-[9.5px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
-                          isDelivered
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : 'bg-blue-50 text-[#0F52FF] border-blue-200'
-                        }`}>
-                          {recent.status}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-neutral-500 mt-1 truncate">
-                        {recent.date} • {recent.items.length} {recent.items.length === 1 ? 'piece' : 'pieces'} • {recent.trackingCode}
-                      </p>
+                    <div className="flex items-center justify-between gap-2 w-full">
+                      <span className="text-xs sm:text-sm font-mono font-bold text-neutral-900 whitespace-nowrap">
+                        #{recent.orderId}
+                      </span>
+                      <span className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${
+                        isDelivered
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          : 'bg-blue-50 text-[#0F52FF] border-blue-200'
+                      }`}>
+                        {recent.status}
+                      </span>
                     </div>
 
-                    <span className="h-8 px-3 rounded-xl bg-[#FAF9F6] border border-[#E5E4DE] group-hover:bg-black group-hover:text-white group-hover:border-black text-[11px] font-semibold text-neutral-800 flex items-center gap-1 shrink-0 transition-colors">
-                      <span>Track</span>
-                      <ArrowRight size={12} />
-                    </span>
+                    <div className="flex items-end justify-between gap-2 w-full pt-2 border-t border-[#F2F1EC]">
+                      <div className="min-w-0">
+                        <p className="text-[11px] text-neutral-500 truncate">
+                          {recent.date} • {recent.items.length} {recent.items.length === 1 ? 'piece' : 'pieces'}
+                        </p>
+                        <p className="text-[11px] font-mono font-medium text-neutral-800 mt-0.5 truncate">
+                          {recent.trackingCode}
+                        </p>
+                      </div>
+
+                      <span className="h-8 px-3 rounded-xl bg-[#FAF9F6] border border-[#E5E4DE] group-hover:bg-black group-hover:text-white group-hover:border-black text-[11px] font-semibold text-neutral-800 flex items-center gap-1 shrink-0 whitespace-nowrap transition-colors">
+                        <span>Track</span>
+                        <ArrowRight size={12} />
+                      </span>
+                    </div>
                   </button>
                 );
               })}
