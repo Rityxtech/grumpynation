@@ -7,6 +7,7 @@ import { useShop } from '../context/ShopContext';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { ProductCard } from '../components/ui/ProductCard';
 import { AutoScrollMarquee } from '../components/ui/AutoScrollMarquee';
+import { optimizeImageUrl, buildImageSrcSet } from '../utils/imageOpt';
 
 export const HomePage = () => {
   const { navigateTo, openPdp, addToCart, setSelectedCategory } = useShop();
@@ -112,8 +113,13 @@ export const HomePage = () => {
           {heroSlides.map((slide, idx) => (
             <img
               key={slide.title}
-              src={slide.image}
+              src={optimizeImageUrl(slide.image, 900, 75)}
+              srcSet={buildImageSrcSet(slide.image, [640, 1080, 1600], 75)}
+              sizes="100vw"
               alt={slide.title}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              decoding="async"
               className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-75 transition-opacity duration-[1400ms] ease-in-out ${
                 idx % 2 === 0 ? 'animate-ken-burns' : 'animate-ken-burns-alt'
               } ${heroSlide === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
@@ -296,8 +302,10 @@ export const HomePage = () => {
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
-              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&fm=webp&w=480&q=75"
               alt="Ready-To-Wear"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
@@ -320,8 +328,10 @@ export const HomePage = () => {
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
-              src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+              src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&fm=webp&w=480&q=75"
               alt="Footwear"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
@@ -344,8 +354,10 @@ export const HomePage = () => {
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
-              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&fm=webp&w=480&q=75"
               alt="Leather Goods"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
@@ -368,8 +380,10 @@ export const HomePage = () => {
             className="group relative h-48 sm:h-64 2xl:h-72 rounded-2xl overflow-hidden cursor-pointer"
           >
             <img
-              src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80"
+              src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&fm=webp&w=480&q=75"
               alt="Haute Accessories"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/15 p-3 sm:p-4 flex flex-col justify-between text-white">
@@ -421,8 +435,10 @@ export const HomePage = () => {
           {/* Left: Product Media Preview */}
           <div className="w-full lg:w-2/5 flex gap-3 sm:gap-4 items-center min-w-0">
             <img
-              src={PRODUCTS[8].images[0]}
+              src={optimizeImageUrl(PRODUCTS[8].images[0], 360, 75)}
               alt={PRODUCTS[8].name}
+              loading="lazy"
+              decoding="async"
               className="w-24 h-32 sm:w-44 sm:h-52 object-cover rounded-xl sm:rounded-2xl bg-neutral-800 shrink-0 border border-neutral-700"
             />
             <div className="min-w-0 flex-1">
@@ -437,10 +453,10 @@ export const HomePage = () => {
                 {PRODUCTS[8].description}
               </p>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mt-2">
-                <span className="text-lg sm:text-xl font-bold text-white">?{Number(PRODUCTS[8].price).toLocaleString('en-NG')}</span>
-                <span className="text-[11px] sm:text-xs text-neutral-500 line-through">?{Number(PRODUCTS[8].originalPrice).toLocaleString('en-NG')}</span>
+                <span className="text-lg sm:text-xl font-bold text-white">₦{Number(PRODUCTS[8].price).toLocaleString('en-NG')}</span>
+                <span className="text-[11px] sm:text-xs text-neutral-500 line-through">₦{Number(PRODUCTS[8].originalPrice).toLocaleString('en-NG')}</span>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 sm:px-2 py-0.5 rounded border border-emerald-800 whitespace-nowrap">
-                  Save ?70,000
+                  Save ₦70,000
                 </span>
               </div>
             </div>
@@ -521,8 +537,12 @@ export const HomePage = () => {
           {lookbookFrames.map((frame, idx) => (
             <img
               key={frame.label}
-              src={frame.image}
+              src={optimizeImageUrl(frame.image, 800, 75)}
+              srcSet={buildImageSrcSet(frame.image, [600, 1080], 75)}
+              sizes="(max-width: 768px) 95vw, 90vw"
               alt={frame.label}
+              loading="lazy"
+              decoding="async"
               className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-90 transition-opacity duration-[1400ms] ease-in-out ${
                 idx % 2 === 0 ? 'animate-ken-burns' : 'animate-ken-burns-alt'
               } ${lookbookIndex === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
@@ -613,7 +633,7 @@ export const HomePage = () => {
                       {activeHotspot.name}
                     </h4>
                     <p className="text-[11px] sm:text-sm font-bold text-neutral-900 mt-0.5">
-                      ?{Number(activeHotspot.price).toLocaleString('en-NG')}
+                      ₦{Number(activeHotspot.price).toLocaleString('en-NG')}
                     </p>
                   </div>
 
@@ -675,8 +695,10 @@ export const HomePage = () => {
               className="group relative h-60 sm:h-72 rounded-2xl overflow-hidden bg-black cursor-pointer"
             >
               <img
-                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&fm=webp&w=720&q=75"
                 alt="The Tailored Outerwear Edit"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center filter brightness-75 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 sm:p-7 flex flex-col justify-end text-white">
@@ -705,8 +727,10 @@ export const HomePage = () => {
               className="group relative h-60 sm:h-72 rounded-2xl overflow-hidden bg-black cursor-pointer"
             >
               <img
-                src="https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&fm=webp&w=720&q=75"
                 alt="Sculpted Footwear & Leather"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center filter brightness-75 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 sm:p-7 flex flex-col justify-end text-white">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, ShoppingBag, ArrowUpRight, Check } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
+import { optimizeImageUrl, buildImageSrcSet } from '../../utils/imageOpt';
 
 export const ProductCard = ({ product }) => {
   const { openPdp, addToCart, wishlist, toggleWishlist } = useShop();
@@ -28,23 +29,24 @@ export const ProductCard = ({ product }) => {
       <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden rounded-lg sm:rounded-xl md:rounded-[18px] bg-[#F2F2EF]">
         {/* Primary Image */}
         <img
-          src={product.images[0]}
+          src={optimizeImageUrl(product.images[0], 420, 75)}
+          srcSet={buildImageSrcSet(product.images[0], [360, 560], 75)}
+          sizes="(max-width: 768px) 46vw, 24vw"
           alt={product.name}
           loading="lazy"
+          decoding="async"
           className={`h-full w-full object-cover object-center transition-all duration-700 ease-out ${
             isHovered && product.images[1] ? 'opacity-0 scale-105' : 'opacity-100 scale-100'
           }`}
         />
 
-        {/* Secondary Angle Image (Reveals on Desktop Hover) */}
-        {product.images[1] && (
+        {/* Secondary Angle Image (Loads only when hovered on desktop) */}
+        {isHovered && product.images[1] && (
           <img
-            src={product.images[1]}
+            src={optimizeImageUrl(product.images[1], 520, 75)}
             alt={`${product.name} alternate angle`}
-            loading="lazy"
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-out ${
-              isHovered ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
-            }`}
+            decoding="async"
+            className="hidden md:block absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-out opacity-100 scale-105"
           />
         )}
 

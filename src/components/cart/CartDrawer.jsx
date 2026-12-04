@@ -75,7 +75,7 @@ export const CartDrawer = () => {
                 </span>
               ) : (
                 <span className="truncate">
-                  Add <strong>?{Number(amountNeededForFreeShip).toLocaleString('en-NG')}</strong> for Free Express
+                  Add <strong>₦{Number(amountNeededForFreeShip).toLocaleString('en-NG')}</strong> for Free Express
                 </span>
               )}
             </span>
@@ -176,7 +176,7 @@ export const CartDrawer = () => {
                     </div>
 
                     <span className="text-xs sm:text-sm font-semibold text-neutral-900">
-                      ?{Number(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toLocaleString('en-NG')}
+                      ₦{Number(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toLocaleString('en-NG')}
                     </span>
                   </div>
                 </div>
@@ -194,7 +194,7 @@ export const CartDrawer = () => {
                 <Gift size={15} className="text-[#C8A45D] shrink-0" />
                 <div className="min-w-0">
                   <span className="text-xs font-medium text-neutral-900 block truncate">
-                    <span className="sm:hidden">Gift Packaging (+?15,000)</span>
+                    <span className="sm:hidden">Gift Packaging (+₦15,000)</span>
                     <span className="hidden sm:inline">Bespoke Atelier Gift Packaging</span>
                   </span>
                   <span className="hidden sm:block text-[10px] text-neutral-500">
@@ -222,17 +222,17 @@ export const CartDrawer = () => {
             <div className="space-y-1 text-[11px] sm:text-xs text-neutral-600 mb-3 sm:mb-4">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="font-semibold text-neutral-900">?{Number(cartSubtotal).toLocaleString('en-NG')}</span>
+                <span className="font-semibold text-neutral-900">₦{Number(cartSubtotal).toLocaleString('en-NG')}</span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery</span>
                 <span className="font-semibold text-neutral-900">
-                  {isFreeShipping ? <span className="text-emerald-700">Free</span> : `?${Number(deliveryFee).toLocaleString('en-NG')}`}
+                  {isFreeShipping ? <span className="text-emerald-700">Free</span> : `₦${Number(deliveryFee).toLocaleString('en-NG')}`}
                 </span>
               </div>
               <div className="flex justify-between text-xs sm:text-sm font-bold text-neutral-900 pt-1.5 border-t border-[#E8E7E2]">
                 <span>Total</span>
-                <span>?{Number(orderTotal).toLocaleString('en-NG')}</span>
+                <span>₦{Number(orderTotal).toLocaleString('en-NG')}</span>
               </div>
             </div>
 
@@ -243,7 +243,7 @@ export const CartDrawer = () => {
             >
               <span>Checkout</span>
               <div className="flex items-center gap-1.5 font-mono">
-                <span>?{Number(orderTotal).toLocaleString('en-NG')}</span>
+                <span>₦{Number(orderTotal).toLocaleString('en-NG')}</span>
                 <ArrowRight size={14} />
               </div>
             </button>

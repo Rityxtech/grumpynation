@@ -164,7 +164,7 @@ export const MyOrdersPage = () => {
                     Total Paid
                   </span>
                   <span className="text-base sm:text-lg font-bold text-neutral-900">
-                    ?{Number(order.total).toLocaleString('en-NG')}
+                    ₦{Number(order.total).toLocaleString('en-NG')}
                   </span>
                 </div>
 

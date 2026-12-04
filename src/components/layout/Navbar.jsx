@@ -46,10 +46,10 @@ export const Navbar = () => {
           <div className="w-full sm:w-auto text-center flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap">
             <Truck size={12} className="text-[#C8A45D] shrink-0" />
             <span className="sm:hidden">
-              Free Express Delivery Over <strong className="text-white">?500,000</strong>
+              Free Express Delivery Over <strong className="text-white">₦500,000</strong>
             </span>
             <span className="hidden sm:inline">
-              Complimentary Express Delivery on Orders Over <strong className="text-white">?500,000</strong>
+              Complimentary Express Delivery on Orders Over <strong className="text-white">₦500,000</strong>
             </span>
           </div>
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Sparkles, ArrowRight, ShoppingBag, Eye, Check, Play, Pause } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { PRODUCTS } from '../data/products';
+import { optimizeImageUrl, buildImageSrcSet } from '../utils/imageOpt';
 
 export const LookbookPage = () => {
   const { openPdp, addToCart } = useShop();
@@ -80,8 +81,12 @@ export const LookbookPage = () => {
           {looks.map((look, idx) => (
             <img
               key={look.id}
-              src={look.editorialPhoto}
+              src={optimizeImageUrl(look.editorialPhoto, 900, 75)}
+              srcSet={buildImageSrcSet(look.editorialPhoto, [640, 1200], 75)}
+              sizes="(max-width: 1024px) 95vw, 58vw"
               alt={look.title}
+              loading={idx === activeLook ? 'eager' : 'lazy'}
+              decoding="async"
               className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-95 transition-opacity duration-[1400ms] ease-in-out ${
                 idx % 2 === 0 ? 'animate-ken-burns' : 'animate-ken-burns-alt'
               } ${activeLook === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
@@ -142,8 +147,10 @@ export const LookbookPage = () => {
               >
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                   <img
-                    src={product.images[0]}
+                    src={optimizeImageUrl(product.images[0], 240, 75)}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-14 h-16 sm:w-18 sm:h-22 object-cover rounded-xl bg-neutral-100 shrink-0 group-hover:scale-105 transition-transform"
                   />
                   <div className="min-w-0 flex-1">
@@ -154,7 +161,7 @@ export const LookbookPage = () => {
                       {product.name}
                     </h4>
                     <p className="text-xs sm:text-sm font-bold text-neutral-900 mt-0.5 sm:mt-1">
-                      ?{Number(product.price).toLocaleString('en-NG')}
+                      ₦{Number(product.price).toLocaleString('en-NG')}
                     </p>
                   </div>
                 </div>
@@ -185,7 +192,7 @@ export const LookbookPage = () => {
             >
               <Sparkles size={15} className="text-[#C8A45D] shrink-0" />
               <span className="truncate">
-                Add Complete Look to Cart (?{Number(currentLook.items.reduce((sum, p) => sum + p.price, 0)).toLocaleString('en-NG')})
+                Add Complete Look to Cart (₦{Number(currentLook.items.reduce((sum, p) => sum + p.price, 0)).toLocaleString('en-NG')})
               </span>
             </button>
           </div>

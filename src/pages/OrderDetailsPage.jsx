@@ -84,7 +84,7 @@ export const OrderDetailsPage = () => {
             Total Paid
           </span>
           <span className="text-xl sm:text-2xl font-bold text-[#0B0B0B]">
-            ?{Number(order.total).toLocaleString('en-NG')}
+            ₦{Number(order.total).toLocaleString('en-NG')}
           </span>
         </div>
       </div>
@@ -142,10 +142,10 @@ export const OrderDetailsPage = () => {
 
                   <div className="text-right shrink-0">
                     <span className="text-sm sm:text-base font-bold text-neutral-900 block">
-                      ?{Number(item.product.price * item.quantity).toLocaleString('en-NG')}
+                      ₦{Number(item.product.price * item.quantity).toLocaleString('en-NG')}
                     </span>
                     <span className="text-[11px] text-neutral-400 font-mono">
-                      ?{Number(item.product.price).toLocaleString('en-NG')} each
+                      ₦{Number(item.product.price).toLocaleString('en-NG')} each
                     </span>
                   </div>
                 </div>
@@ -228,23 +228,23 @@ export const OrderDetailsPage = () => {
             <div className="space-y-2 text-xs text-neutral-600">
               <div className="flex justify-between">
                 <span>Items Subtotal</span>
-                <span className="font-semibold text-neutral-900">?{Number(order.subtotal).toLocaleString('en-NG')}</span>
+                <span className="font-semibold text-neutral-900">₦{Number(order.subtotal).toLocaleString('en-NG')}</span>
               </div>
               <div className="flex justify-between">
                 <span>{order.courier.name}</span>
                 <span className="font-semibold text-neutral-900">
-                  {order.shippingFee === 0 ? 'COMPLIMENTARY' : `?${Number(order.shippingFee).toLocaleString('en-NG')}`}
+                  {order.shippingFee === 0 ? 'COMPLIMENTARY' : `₦${Number(order.shippingFee).toLocaleString('en-NG')}`}
                 </span>
               </div>
               {order.giftWrapIncluded && (
                 <div className="flex justify-between">
                   <span>Bespoke Gift Packaging</span>
-                  <span className="font-semibold text-neutral-900">?15,000</span>
+                  <span className="font-semibold text-neutral-900">₦15,000</span>
                 </div>
               )}
               <div className="flex justify-between text-sm font-bold text-neutral-900 pt-3 border-t border-[#EAE9E4]">
                 <span>Total Paid</span>
-                <span>?{Number(order.total).toLocaleString('en-NG')}</span>
+                <span>₦{Number(order.total).toLocaleString('en-NG')}</span>
               </div>
             </div>
 

@@ -257,7 +257,7 @@ export const CheckoutPage = () => {
                       {isFreeShipping ? (
                         <span className="text-emerald-600">FREE</span>
                       ) : (
-                        `?${Number(price).toLocaleString('en-NG')}`
+                        `₦${Number(price).toLocaleString('en-NG')}`
                       )}
                     </span>
                   </div>
@@ -389,7 +389,7 @@ export const CheckoutPage = () => {
                     </p>
                   </div>
                   <span className="text-xs sm:text-sm font-bold text-neutral-900">
-                    ?{Number(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toLocaleString('en-NG')}
+                    ₦{Number(getVariantPrice(item.product, item.selectedColor, item.selectedSize) * item.quantity).toLocaleString('en-NG')}
                   </span>
                 </div>
               ))}
@@ -399,7 +399,7 @@ export const CheckoutPage = () => {
             <div className="space-y-2.5 text-xs sm:text-sm border-t border-[#EAE9E4] pt-4 text-neutral-600">
               <div className="flex justify-between">
                 <span>Items Subtotal</span>
-                <span className="font-semibold text-neutral-900">?{Number(cartSubtotal).toLocaleString('en-NG')}</span>
+                <span className="font-semibold text-neutral-900">₦{Number(cartSubtotal).toLocaleString('en-NG')}</span>
               </div>
 
               <div className="flex justify-between">
@@ -411,19 +411,19 @@ export const CheckoutPage = () => {
                   {isFreeShipping ? (
                     <span className="text-emerald-700 font-bold">COMPLIMENTARY</span>
                   ) : (
-                    `?${Number(deliveryFee).toLocaleString('en-NG')}`
+                    `₦${Number(deliveryFee).toLocaleString('en-NG')}`
                   )}
                 </span>
               </div>
 
               <div className="flex justify-between">
                 <span>Bespoke Atelier Gift Packaging</span>
-                <span className="text-neutral-700 font-medium">?15,000</span>
+                <span className="text-neutral-700 font-medium">₦15,000</span>
               </div>
 
               <div className="flex justify-between text-base sm:text-lg font-bold text-neutral-900 pt-3 border-t border-[#EAE9E4]">
                 <span>Total Due</span>
-                <span>?{Number(orderTotal).toLocaleString('en-NG')}</span>
+                <span>₦{Number(orderTotal).toLocaleString('en-NG')}</span>
               </div>
             </div>
 
@@ -439,7 +439,7 @@ export const CheckoutPage = () => {
                   <span>Confirming Express Dispatch...</span>
                 </div>
               ) : (
-                <span>Place Order • ?{Number(orderTotal).toLocaleString('en-NG')}</span>
+                <span>Place Order • ₦{Number(orderTotal).toLocaleString('en-NG')}</span>
               )}
             </button>
 

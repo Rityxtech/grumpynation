@@ -148,52 +148,52 @@ export const OrderTrackingPage = () => {
         )}
       </div>
 
-      {/* Header & Tracking Lookup Bar */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-5">
-        <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#0F52FF] font-bold block mb-0.5 sm:mb-1">
-            Shipment Tracker
-          </span>
-          <h1 className="font-display text-xl sm:text-3xl font-normal text-[#0B0B0B]">
-            Track Your Order
-          </h1>
-        </div>
-
-        <form
-          onSubmit={handleLookup}
-          className="flex items-center gap-2 w-full md:w-auto"
-        >
-          <div className="relative flex-1 md:w-72">
-            <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
-            <input
-              type="text"
-              value={lookupInput}
-              onChange={(e) => {
-                setLookupInput(e.target.value);
-                if (lookupError) setLookupError('');
-              }}
-              placeholder="Order # or tracking code..."
-              className="w-full h-9 sm:h-10 pl-8 sm:pl-9 pr-3 bg-white border border-[#E5E4DE] rounded-xl text-xs font-mono text-neutral-900 focus:outline-none focus:border-black"
-            />
-          </div>
-          <button
-            type="submit"
-            className="h-9 sm:h-10 px-3.5 sm:px-4 bg-black text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-colors shrink-0"
-          >
-            Track
-          </button>
-        </form>
-      </div>
-
-      {lookupError && (
-        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
-          {lookupError}
-        </div>
-      )}
-
       {/* EMPTY / LOOKUP STATE (No order selected yet) */}
       {!order ? (
         <div className="space-y-4 sm:space-y-6">
+          {/* Header & Tracking Lookup Bar */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#0F52FF] font-bold block mb-0.5 sm:mb-1">
+                Shipment Tracker
+              </span>
+              <h1 className="font-display text-xl sm:text-3xl font-normal text-[#0B0B0B]">
+                Track Your Order
+              </h1>
+            </div>
+
+            <form
+              onSubmit={handleLookup}
+              className="flex items-center gap-2 w-full md:w-auto"
+            >
+              <div className="relative flex-1 md:w-72">
+                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+                <input
+                  type="text"
+                  value={lookupInput}
+                  onChange={(e) => {
+                    setLookupInput(e.target.value);
+                    if (lookupError) setLookupError('');
+                  }}
+                  placeholder="Order # or tracking code..."
+                  className="w-full h-9 sm:h-10 pl-8 sm:pl-9 pr-3 bg-white border border-[#E5E4DE] rounded-xl text-xs font-mono text-neutral-900 focus:outline-none focus:border-black"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-9 sm:h-10 px-3.5 sm:px-4 bg-black text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-neutral-800 transition-colors shrink-0"
+              >
+                Track
+              </button>
+            </form>
+          </div>
+
+          {lookupError && (
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+              {lookupError}
+            </div>
+          )}
+
           <div className="bg-white rounded-2xl p-4 sm:p-6 border border-[#E8E8E4] text-center">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FAF9F6] border border-[#EAE9E4] flex items-center justify-center text-[#0F52FF] mx-auto mb-2 sm:mb-3">
               <Truck size={20} />

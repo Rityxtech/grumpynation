@@ -8,6 +8,7 @@ import { PRODUCTS, getVariantPrice } from '../data/products';
 import { ProductCard } from '../components/ui/ProductCard';
 import { AutoScrollMarquee } from '../components/ui/AutoScrollMarquee';
 import { ShipbubbleEstimator } from '../components/shipbubble/ShipbubbleEstimator';
+import { optimizeImageUrl, buildImageSrcSet } from '../utils/imageOpt';
 
 export const ProductDetailPage = () => {
   const { 
@@ -91,8 +92,12 @@ export const ProductDetailPage = () => {
           {/* Main Large Display Image */}
           <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#F2F2EF] border border-[#E8E8E4]">
             <img
-              src={product.images[activeImageIndex] || product.images[0]}
+              src={optimizeImageUrl(product.images[activeImageIndex] || product.images[0], 900, 80)}
+              srcSet={buildImageSrcSet(product.images[activeImageIndex] || product.images[0], [600, 1080], 80)}
+              sizes="(max-width: 1024px) 95vw, 55vw"
               alt={`${product.name} - ${selectedColor.name}`}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover object-center transition-all duration-500"
             />
 
@@ -138,8 +143,10 @@ export const ProductDetailPage = () => {
                 }`}
               >
                 <img
-                  src={imgUrl}
+                  src={optimizeImageUrl(imgUrl, 200, 75)}
                   alt={`Angle ${idx + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </button>
@@ -171,11 +178,11 @@ export const ProductDetailPage = () => {
               {/* Price Row (Updates live with colorway, size, quantity & selected courier) */}
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mt-1.5 sm:mt-2">
                 <span className="text-xl sm:text-2xl font-bold text-[#0B0B0B]">
-                  ?{Number(itemsSubtotal).toLocaleString('en-NG')}
+                  ₦{Number(itemsSubtotal).toLocaleString('en-NG')}
                 </span>
                 {displayOriginalPrice && (
                   <span className="text-xs text-neutral-500 line-through">
-                    ?{Number(displayOriginalPrice).toLocaleString('en-NG')}
+                    ₦{Number(displayOriginalPrice).toLocaleString('en-NG')}
                   </span>
                 )}
                 <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
@@ -183,9 +190,9 @@ export const ProductDetailPage = () => {
                 </span>
               </div>
               <p className="hidden sm:block text-[11px] text-neutral-600 mt-1 font-mono">
-                Est. Total: <strong className="text-neutral-900">?{Number(estimatedTotal).toLocaleString('en-NG')}</strong>{' '}
+                Est. Total: <strong className="text-neutral-900">₦{Number(estimatedTotal).toLocaleString('en-NG')}</strong>{' '}
                 <span className="text-neutral-500">
-                  ({shippingEstimate === 0 ? 'Free Shipping' : `+?${Number(shippingEstimate).toLocaleString('en-NG')} ${selectedCourier?.name || 'Delivery'}`})
+                  ({shippingEstimate === 0 ? 'Free Shipping' : `+₦${Number(shippingEstimate).toLocaleString('en-NG')} ${selectedCourier?.name || 'Delivery'}`})
                 </span>
               </p>
             </div>
@@ -301,7 +308,7 @@ export const ProductDetailPage = () => {
                     ) : (
                       <>
                         <ShoppingBag size={14} className="shrink-0" />
-                        <span className="truncate">Add to Cart • ?{Number(itemsSubtotal).toLocaleString('en-NG')}</span>
+                        <span className="truncate">Add to Cart • ₦{Number(itemsSubtotal).toLocaleString('en-NG')}</span>
                       </>
                     )}
                   </button>

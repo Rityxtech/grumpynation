@@ -479,7 +479,7 @@ const SIZE_DELTAS = {
 
 export const formatNaira = (amount) => {
   const num = Number(amount || 0);
-  return '?' + num.toLocaleString('en-NG');
+  return '₦' + num.toLocaleString('en-NG');
 };
 
 /**
